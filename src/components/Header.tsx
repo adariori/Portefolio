@@ -121,8 +121,8 @@ export default function Header() {
             <Linkedin aria-hidden size={18} />
           </MagneticLink>
           <MagneticLink
-            href={PROFILE.cvUrl}
-            download
+            href={PROFILE.cvUrl[lang]}
+            download={`CV-Ariori-Olorounko-${lang.toUpperCase()}.pdf`}
             ariaLabel={t.contactAria.downloadCv}
             className="h-10 pl-3 pr-4 flex items-center gap-2 rounded-lg bg-accent text-white text-xs font-bold uppercase tracking-wider hover:bg-accent-light transition-colors"
           >

@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <title>cv.html</title>
 <!--
-  Source du CV (public/cv.pdf). Régénérer le PDF avec :
+  Source du CV français (public/cv-fr.pdf). Régénérer les PDF avec :
   google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
-    --print-to-pdf=public/cv.pdf cv/cv.html
+    --print-to-pdf=public/cv-fr.pdf cv/cv.html
+  google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+    --print-to-pdf=public/cv-en.pdf cv/cv.en.html
 -->
 <style>
   @page { size: A4; margin: 0; }
@@ -20,6 +22,7 @@
   header h1 { font-size: 24px; font-weight: 700; line-height: 1.2; }
   header .title { margin-top: 12px; color: #3b82f6; font-size: 10.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
   header .contact { margin-top: 14px; color: #cbd5e1; font-size: 9.5px; }
+  header .contact + .contact { margin-top: 5px; }
   header .contact a { color: #60a5fa; text-decoration: none; }
 
   main { padding: 6px 20mm 0; flex: 1; }
@@ -51,23 +54,25 @@
   .chip { background: #eff6ff; color: #1d4ed8; border-radius: 9px; padding: 3.5px 9px; font-size: 8px; font-weight: 700; }
 
   footer { background: #0f172a; color: #94a3b8; text-align: center; font-size: 8.5px; padding: 15px 20mm; }
+  footer a { color: #60a5fa; text-decoration: none; }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
     <h1>Adéliyi Odjouola Moshood Ariori Olorounko</h1>
-    <div class="title">Étudiant en Architecture Logicielle · Développeur Web Fullstack</div>
-    <div class="contact">+229 01 61 87 32 98 · adariori3@gmail.com · <a>github.com/adariori</a> · <a>linkedin.com/in/adeliyi-ariori</a></div>
+    <div class="title">Développeur Fullstack Junior · React / Laravel · API REST</div>
+    <div class="contact">+229 01 61 87 32 98 · adariori3@gmail.com · <a href="https://github.com/adariori">github.com/adariori</a> · <a href="https://www.linkedin.com/in/adeliyi-ariori">linkedin.com/in/adeliyi-ariori</a></div>
+    <div class="contact">Portfolio : <a href="https://portefolio-nine-iota.vercel.app/">portefolio-nine-iota.vercel.app</a></div>
   </header>
 
   <main>
     <h2>À propos</h2>
     <div class="about">
       <p>Développeur fullstack basé à Cotonou, Bénin.</p>
-      <p>Je conçois des applications web complètes — front React, back Laravel/PHP, bases MySQL et PostgreSQL, avec API REST, tests automatisés et déploiement continu.</p>
-      <p>Projets réalisés : sites vitrines, back-offices, menus numériques, apps de gestion — tous documentés sur GitHub, la plupart en ligne.</p>
-      <p>Étudiant en Architecture Logicielle à ESGIS — disponible pour un stage ou une collaboration.</p>
+      <p>Je conçois des applications web complètes : front React, back Laravel/PHP, bases MySQL et PostgreSQL, avec API REST sécurisées, tests automatisés et déploiement continu.</p>
+      <p>Projets : sites vitrines, back-offices, menus numériques, apps de gestion, tous documentés sur GitHub, la plupart en ligne.</p>
+      <p>Étudiant en Architecture Logicielle à ESGIS, disponible pour un stage, une alternance ou un poste junior (à distance ou sur place).</p>
     </div>
 
     <div class="cols">
@@ -75,9 +80,10 @@
         <h2>Expériences</h2>
         <div class="block">
           <div class="item">
-            <div class="t">Développeur web freelance</div>
-            <div class="meta">Projets personnels · 2024 - Présent</div>
-            <div class="d">Conception et livraison de sites vitrines et applications web (React, Laravel, PHP/MySQL) — Le Carré Bar &amp; Lounge, Fighting Spirit Karate Club, et autres.</div>
+            <div class="t">Développeur web, projets personnels et de formation</div>
+            <div class="meta">2024 - Présent · Cotonou, Bénin</div>
+            <div class="d">Conception de sites et d'applications web (React, Laravel, PHP/MySQL, PostgreSQL), du développement au déploiement (Render, Vercel).</div>
+            <div class="d">Pratiques professionnelles : API REST sécurisées, tests automatisés (Pest), CI/CD avec GitHub Actions, Docker.</div>
           </div>
         </div>
 
@@ -87,10 +93,6 @@
             <div class="t">Licence Informatique, option Architecture Logicielle (AL) — ESGIS (en cours)</div>
             <div class="meta">2025 - 2026</div>
           </div>
-          <div class="item">
-            <div class="t">Formation développement web (HTML / CSS / JavaScript / PHP)</div>
-            <div class="meta">2025</div>
-          </div>
         </div>
 
         <h2>Certifications</h2>
@@ -99,11 +101,6 @@
             <div class="t">Développement Web</div>
             <div class="issuer">Centre de Formation King Soft Digital</div>
             <div class="meta">HTML5 / CSS / JavaScript / PHP / MySQL · Juin - Sept. 2025 · Très bien</div>
-          </div>
-          <div class="item">
-            <div class="t">Laravel</div>
-            <div class="issuer">Centre de Formation King Soft Digital</div>
-            <div class="meta">2026</div>
           </div>
         </div>
 
@@ -124,11 +121,11 @@
         <h2>Compétences</h2>
         <div class="block">
           <div class="cat">Front-end</div>
-          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span></div>
+          <div class="chips"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span></div>
           <div class="cat">Back-end</div>
-          <div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">API REST</span><span class="chip">Authentification &amp; autorisations</span></div>
+          <div class="chips"><span class="chip">API REST</span><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Authentification &amp; autorisations</span></div>
           <div class="cat">Outils</div>
-          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">Tests automatisés (Pest)</span><span class="chip">CI/CD (GitHub Actions)</span><span class="chip">Déploiement (Render, Vercel)</span><span class="chip">VS Code</span></div>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">CI/CD (GitHub Actions)</span><span class="chip">Docker</span><span class="chip">Tests automatisés (Pest)</span><span class="chip">Linux</span><span class="chip">Déploiement (Render, Vercel)</span><span class="chip">VS Code</span></div>
           <div class="cat">Langages</div>
           <div class="chips"><span class="chip">Shell</span><span class="chip">SQL</span></div>
           <div class="cat">Notions académiques</div>
@@ -170,7 +167,7 @@
     </div>
   </main>
 
-  <footer>Cotonou, Bénin · portefolio-nine-iota.vercel.app</footer>
+  <footer>Cotonou, Bénin · <a href="https://portefolio-nine-iota.vercel.app/">portefolio-nine-iota.vercel.app</a></footer>
 </div>
 </body>
 </html>

@@ -36,7 +36,7 @@ src/
 
 Toute la donnée affichée vient d'un seul fichier, `src/data.ts` (objet `PROFILE`, tableaux `PROJECTS`, `SKILLS`, `EXPERIENCES`, `EDUCATIONS`), ce qui rend le site facile à personnaliser sans toucher aux composants.
 
-`public/` contient les assets statiques servis à la racine : `favicon.svg`, `og-image.png` (image de partage réseaux sociaux), `profil.jpeg` (photo de profil affichée dans le Header) et `cv.pdf`.
+`public/` contient les assets statiques servis à la racine : `favicon.svg`, `og-image.png` (image de partage réseaux sociaux), `profil.jpeg` (photo de profil affichée dans le Header) et les CV `cv-fr.pdf` / `cv-en.pdf` (sources dans `cv/`).
 
 ## Variables d'environnement
 

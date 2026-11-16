@@ -4,12 +4,12 @@ export const PROFILE = {
   firstName: "Adéliyi 0. M.",
   lastName: "ARIORI OLOROUNKO",
   title: {
-    fr: "Étudiant en Architecture Logicielle · Développeur Web Fullstack",
-    en: "Software Architecture Student · Full-Stack Web Developer",
+    fr: "Développeur Fullstack Junior · React / Laravel · API REST",
+    en: "Junior Full-Stack Developer · React / Laravel · REST API",
   },
   about: {
-    fr: "Développeur fullstack basé à Cotonou, Bénin.\nJe conçois des applications web complètes — front React, back Laravel/PHP, bases MySQL et PostgreSQL, avec API REST, tests automatisés et déploiement continu.\n\nProjets réalisés : sites vitrines, back-offices, menus numériques, apps de gestion — tous documentés sur GitHub, la plupart en ligne.\n\nÉtudiant en Architecture Logicielle à ESGIS — disponible pour un stage ou une collaboration.",
-    en: "Full-stack developer based in Cotonou, Benin.\nI build complete web applications — React front-end, Laravel/PHP back-end, MySQL and PostgreSQL databases, with REST APIs, automated tests and continuous deployment.\n\nProjects delivered: showcase sites, admin back-offices, digital menus, management apps — all documented on GitHub, most of them live.\n\nSoftware Architecture student at ESGIS — available for an internship or collaboration.",
+    fr: "Développeur fullstack basé à Cotonou, Bénin.\nJe conçois des applications web complètes : front React, back Laravel/PHP, bases MySQL et PostgreSQL, avec API REST sécurisées, tests automatisés et déploiement continu.\n\nProjets : sites vitrines, back-offices, menus numériques, apps de gestion, tous documentés sur GitHub, la plupart en ligne.\n\nÉtudiant en Architecture Logicielle à ESGIS, disponible pour un stage, une alternance ou un poste junior (à distance ou sur place).",
+    en: "Full-stack developer based in Cotonou, Benin.\nI build complete web applications: React front-end, Laravel/PHP back-end, MySQL and PostgreSQL databases, with secured REST APIs, automated tests and continuous deployment.\n\nProjects: showcase sites, admin back-offices, digital menus, management apps, all documented on GitHub, most of them live.\n\nSoftware Architecture student at ESGIS, available for an internship, a work-study program or a junior role (remote or on-site).",
   },
   contact: {
     phone: "+229 01 61 87 32 98",
@@ -18,8 +18,11 @@ export const PROFILE = {
     linkedin: "adeliyi-ariori",
     footerEmail: "adariori3@gmail.com"
   },
-  /** Path to the CV file served from /public — see cv.pdf. */
-  cvUrl: "/cv.pdf",
+  /** CV files served from /public, one per language — see cv/cv.html and cv/cv.en.html. */
+  cvUrl: {
+    fr: "/cv-fr.pdf",
+    en: "/cv-en.pdf",
+  },
   /** Drives the footer status pill: pulsing green "Disponible" vs. static grey "Indisponible". */
   available: true
 };
@@ -115,24 +118,25 @@ export const PROJECTS: Project[] = [
 const skillName = (fr: string, en: string) => ({ fr, en });
 
 export const SKILLS: Skill[] = [
+  // Ordered front-to-back of the stack, most relevant skills first.
+  { name: skillName('React', 'React'), level: 'intermediate', category: 'frontend', icon: 'Atom' },
+  { name: skillName('JavaScript', 'JavaScript'), level: 'intermediate', category: 'frontend', icon: 'Braces' },
   { name: skillName('HTML', 'HTML'), level: 'advanced', category: 'frontend', icon: 'Layout' },
   { name: skillName('CSS', 'CSS'), level: 'advanced', category: 'frontend', icon: 'Palette' },
-  { name: skillName('JavaScript', 'JavaScript'), level: 'intermediate', category: 'frontend', icon: 'Braces' },
-  { name: skillName('React', 'React'), level: 'intermediate', category: 'frontend', icon: 'Atom' },
   { name: skillName('Tailwind CSS', 'Tailwind CSS'), level: 'beginner', category: 'frontend', icon: 'Wind' },
   { name: skillName('Bootstrap', 'Bootstrap'), level: 'beginner', category: 'frontend', icon: 'Layers' },
-  { name: skillName('PHP', 'PHP'), level: 'advanced', category: 'backend', icon: 'Server' },
-  { name: skillName('Laravel', 'Laravel'), level: 'intermediate', category: 'backend', icon: 'Boxes' },
-  { name: skillName('MySQL', 'MySQL'), level: 'intermediate', category: 'backend', icon: 'Database' },
-  { name: skillName('PostgreSQL', 'PostgreSQL'), level: 'beginner', category: 'backend', icon: 'Database' },
   { name: skillName('API REST', 'REST API'), level: 'intermediate', category: 'backend', icon: 'Webhook' },
+  { name: skillName('Laravel', 'Laravel'), level: 'intermediate', category: 'backend', icon: 'Boxes' },
+  { name: skillName('PHP', 'PHP'), level: 'advanced', category: 'backend', icon: 'Server' },
+  { name: skillName('PostgreSQL', 'PostgreSQL'), level: 'beginner', category: 'backend', icon: 'Database' },
+  { name: skillName('MySQL', 'MySQL'), level: 'intermediate', category: 'backend', icon: 'Database' },
   { name: skillName('Authentification & autorisations', 'Authentication & authorization'), level: 'intermediate', category: 'backend', icon: 'KeyRound' },
   { name: skillName('Git', 'Git'), level: 'advanced', category: 'tools', icon: 'GitBranch' },
   { name: skillName('GitHub', 'GitHub'), level: 'advanced', category: 'tools', icon: 'Github' },
-  { name: skillName('Linux', 'Linux'), level: 'advanced', category: 'tools', icon: 'Terminal' },
+  { name: skillName('CI/CD (GitHub Actions)', 'CI/CD (GitHub Actions)'), level: 'beginner', category: 'tools', icon: 'Workflow' },
   { name: skillName('Docker', 'Docker'), level: 'beginner', category: 'tools', icon: 'Container' },
   { name: skillName('Tests automatisés (Pest)', 'Automated tests (Pest)'), level: 'intermediate', category: 'tools', icon: 'FlaskConical' },
-  { name: skillName('CI/CD (GitHub Actions)', 'CI/CD (GitHub Actions)'), level: 'beginner', category: 'tools', icon: 'Workflow' },
+  { name: skillName('Linux', 'Linux'), level: 'advanced', category: 'tools', icon: 'Terminal' },
   { name: skillName('Déploiement (Render, Vercel)', 'Deployment (Render, Vercel)'), level: 'intermediate', category: 'tools', icon: 'Rocket' },
   { name: skillName('VS Code', 'VS Code'), level: 'advanced', category: 'tools', icon: 'Code' },
   { name: skillName('Shell', 'Shell'), level: 'intermediate', category: 'languages', icon: 'Terminal' },
@@ -147,9 +151,12 @@ export const SKILLS: Skill[] = [
 export const EXPERIENCES: Experience[] = [
   {
     period: { fr: "2024 - Présent", en: "2024 - Present" },
-    role: { fr: "Développeur web freelance", en: "Freelance Web Developer" },
-    company: { fr: "Projets personnels", en: "Personal projects" },
-    description: { fr: "Conception et livraison de sites vitrines et applications web (React, Laravel, PHP/MySQL) — Le Carré Bar & Lounge, Fighting Spirit Karate Club, et autres.", en: "Design and delivery of showcase websites and web applications (React, Laravel, PHP/MySQL) — Le Carré Bar & Lounge, Fighting Spirit Karate Club, and others." },
+    role: { fr: "Développeur web, projets personnels et de formation", en: "Web Developer, personal and training projects" },
+    company: { fr: "Cotonou, Bénin", en: "Cotonou, Benin" },
+    description: {
+      fr: "Conception de sites et d'applications web (React, Laravel, PHP/MySQL, PostgreSQL), du développement au déploiement (Render, Vercel).\nPratiques professionnelles : API REST sécurisées, tests automatisés (Pest), CI/CD avec GitHub Actions, Docker.",
+      en: "Design of websites and web applications (React, Laravel, PHP/MySQL, PostgreSQL), from development to deployment (Render, Vercel).\nProfessional practices: secured REST APIs, automated tests (Pest), CI/CD with GitHub Actions, Docker.",
+    },
   }
 ];
 
@@ -161,13 +168,6 @@ export const EDUCATIONS: Education[] = [
       en: 'Computer Science Degree, Software Architecture (AL) track — ESGIS (in progress)',
     },
   },
-  {
-    period: '2025',
-    degree: {
-      fr: 'Formation développement web (HTML / CSS / JavaScript / PHP)',
-      en: 'Web development training (HTML / CSS / JavaScript / PHP)',
-    },
-  }
 ];
 
 export const CERTIFICATIONS: Certification[] = [
@@ -177,12 +177,6 @@ export const CERTIFICATIONS: Certification[] = [
     period: 'Juin - Sept. 2025',
     issuer: 'Centre de Formation King Soft Digital',
     mention: { fr: 'Très bien', en: 'Excellent' },
-  },
-  {
-    name: { fr: 'Laravel', en: 'Laravel' },
-    skills: ['Laravel', 'PHP'],
-    period: '2026',
-    issuer: 'Centre de Formation King Soft Digital',
   },
 ];
 
