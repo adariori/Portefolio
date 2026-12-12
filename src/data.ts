@@ -168,6 +168,13 @@ export const EDUCATIONS: Education[] = [
       en: 'Computer Science Degree, Software Architecture (AL) track — ESGIS (in progress)',
     },
   },
+  {
+    period: '2025 - 2026',
+    degree: {
+      fr: 'Licence Anglais — FLLAC (en cours, 3e année)',
+      en: 'English Degree — FLLAC (in progress, 3rd year)',
+    },
+  },
 ];
 
 export const CERTIFICATIONS: Certification[] = [
