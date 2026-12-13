@@ -95,7 +95,7 @@ export default function ContactForm() {
           <span className={`h-2 w-2 rounded-full ${PROFILE.available ? 'bg-emerald-400 animate-pulse' : 'bg-white/30'}`} />
           {PROFILE.available ? t.contactForm.available : t.contactForm.unavailable}
         </p>
-        <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">{t.contactForm.heading}</h3>
+        <h3 className="text-3xl sm:text-5xl font-bold text-white mb-4 leading-tight">{t.contactForm.heading}</h3>
         <p className="text-white/60 text-sm sm:text-base leading-relaxed">
           {t.contactForm.intro}
         </p>

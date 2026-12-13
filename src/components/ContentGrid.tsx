@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { EXPERIENCES, EDUCATIONS } from '../data';
 import { useLanguage } from '../i18n';
 import { Briefcase, GraduationCap } from 'lucide-react';
@@ -14,9 +14,10 @@ export default function ContentGrid() {
     offset: ['start 0.85', 'end 0.4'],
   });
   const fillHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div className="space-y-10 sm:space-y-16">
+    <div id="parcours" className="scroll-mt-24 space-y-10 sm:space-y-16">
       {/* Expériences */}
       <section>
         <motion.div
@@ -35,7 +36,7 @@ export default function ContentGrid() {
           {/* Progress fill drawn on top of the base line */}
           <motion.div
             aria-hidden
-            style={{ height: fillHeight }}
+            style={{ height: reduceMotion ? '100%' : fillHeight }}
             className="absolute -left-[2px] top-0 w-[2px] bg-accent shadow-[0_0_8px_rgba(37,99,235,0.6)]"
           />
           {EXPERIENCES.map((exp, idx) => (
@@ -54,7 +55,7 @@ export default function ContentGrid() {
                 transition={{ delay: idx * 0.12 + 0.2, type: 'spring', stiffness: 400, damping: 15 }}
                 className="absolute -left-[27px] top-1 h-5 w-5 rounded-full bg-accent border-[3px] border-bg-dark"
               />
-              <h3 className="text-xl font-black uppercase leading-tight">{exp.role[lang]}</h3>
+              <h3 className="text-xl font-black uppercase leading-tight sm:text-2xl lg:text-3xl">{exp.role[lang]}</h3>
               <p className="text-white/60 font-mono text-[10px] tracking-widest mt-1 uppercase">{exp.company[lang]}</p>
               <p className="text-white/50 text-[10px] uppercase tracking-tighter mt-1">{exp.period[lang]}</p>
               <p className="text-white/55 text-sm leading-relaxed mt-3 whitespace-pre-line">{exp.description[lang]}</p>

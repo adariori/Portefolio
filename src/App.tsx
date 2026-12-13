@@ -4,14 +4,16 @@ import { Analytics } from '@vercel/analytics/react';
 import Loader from './components/Loader';
 import StickyNav from './components/StickyNav';
 import BackToTop from './components/BackToTop';
+import CustomCursor from './components/CustomCursor';
+import ShaderWorld from './components/ShaderWorld';
 import Header from './components/Header';
+import Marquee from './components/Marquee';
 import InfoSection from './components/InfoSection';
 import ContentGrid from './components/ContentGrid';
 import ProjectsGrid from './components/ProjectsGrid';
 import SkillsGrid from './components/SkillsGrid';
 import CertificationsGrid from './components/CertificationsGrid';
-import ValuesSection from './components/ValuesSection';
-import ServicesSection from './components/ServicesSection';
+import ExpertiseSection from './components/ExpertiseSection';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import { PROFILE } from './data';
@@ -51,59 +53,54 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen w-full overflow-x-hidden bg-bg-dark text-white selection:bg-accent selection:text-black font-sans">
-      {/* Skip-link: invisible until keyboard-focused, lets keyboard/screen-reader
-          users jump straight past the loader/header to the content. */}
-      <a
-        href="#main-content"
-        className="fixed left-4 top-4 z-[100] -translate-y-24 focus:translate-y-0 bg-accent text-white text-sm font-bold uppercase tracking-wider px-4 py-2 rounded-lg transition-transform"
-      >
-        {t.skipLink}
-      </a>
+      {/* The persistent world: fixed behind every section, driven by scroll
+          progress + velocity. Content stays real HTML above it. */}
+      <ShaderWorld />
 
-      <AnimatePresence mode="wait">
-        {loading && <Loader name={`${PROFILE.firstName} ${PROFILE.lastName}`} />}
-      </AnimatePresence>
+      <div className="relative z-10 min-h-screen w-full overflow-x-hidden text-white selection:bg-accent selection:text-white font-sans">
+        {/* Skip-link: invisible until keyboard-focused, lets keyboard/screen-reader
+            users jump straight past the loader/header to the content. */}
+        <a
+          href="#main-content"
+          className="fixed left-4 top-4 z-[110] -translate-y-24 rounded-lg bg-accent px-4 py-2 text-sm font-bold uppercase tracking-wider text-white transition-transform focus:translate-y-0"
+        >
+          {t.skipLink}
+        </a>
 
-      {!loading && <StickyNav />}
-      {!loading && <BackToTop />}
+        {/* Film grain: fixed compositing layer, never touches layout. */}
+        <div aria-hidden className="grain-overlay pointer-events-none fixed inset-0 z-[60]" />
 
-      <motion.div
-        id="main-content"
-        initial={{ opacity: 0 }}
-        // Tied to the real `loading` state now that Loader's duration is
-        // dynamic — a fixed delay would drift out of sync with it.
-        animate={{ opacity: loading ? 0 : 1 }}
-        transition={{ duration: 1 }}
-        className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-20 md:pt-20"
-      >
-        <Header />
-        <InfoSection />
+        <AnimatePresence mode="wait">
+          {loading && <Loader name={`${PROFILE.firstName} ${PROFILE.lastName}`} />}
+        </AnimatePresence>
 
-        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 sm:gap-12 lg:gap-16">
+        {!loading && <StickyNav />}
+        {!loading && <BackToTop />}
+        {!loading && <CustomCursor />}
+
+        <motion.main
+          id="main-content"
+          initial={{ opacity: 0 }}
+          // The loader curtain wipes away (clip-path) while the world behind
+          // it is already alive — content fades in under the wipe.
+          animate={{ opacity: loading ? 0 : 1 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pt-12 md:pt-16"
+        >
+          <Header />
+          <Marquee />
+          <InfoSection />
           <ContentGrid />
           <SkillsGrid />
-        </div>
-
-        <div className="mt-10 sm:mt-16">
           <CertificationsGrid />
-        </div>
-
-        <ValuesSection />
-
-        <ServicesSection />
-
-        <div className="mt-10 sm:mt-16">
+          <ExpertiseSection />
           <ProjectsGrid />
-        </div>
+          <ContactForm />
+          <Footer />
+        </motion.main>
 
-        <ContactForm />
-
-        <Footer />
-      </motion.div>
-
-      <Analytics />
-    </div>
+        <Analytics />
+      </div>
     </MotionConfig>
   );
 }
