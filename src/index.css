@@ -80,6 +80,33 @@
     mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 78%);
     -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 78%);
   }
+
+  /* Reduced-motion / no-WebGL stand-in for ShaderWorld: same navy depth and
+     aurora placement as the shader's resting frame. */
+  .world-poster {
+    background:
+      radial-gradient(ellipse 60% 45% at 72% 22%, rgba(37, 99, 235, 0.22), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 15% 75%, rgba(96, 165, 250, 0.10), transparent 70%),
+      linear-gradient(180deg, #0d1730 0%, #0a0f1e 55%, #0a0f1e 100%);
+  }
+
+  /* Film grain over everything: fixed, compositing-only, never on a
+     scrolling container. Opacity kept whisper-low. */
+  .grain-overlay {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+
+  /* Skills marquee: track holds two copies, translates exactly -50%. */
+  .marquee-track {
+    animation: marquee-slide 30s linear infinite;
+    will-change: transform;
+  }
+  @keyframes marquee-slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 }
 
 .terminal-cursor::after {
@@ -94,5 +121,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
   }
 }

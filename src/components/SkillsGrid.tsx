@@ -73,15 +73,27 @@ export default function SkillsGrid() {
         </motion.div>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter text-accent-light/20 font-outline">{t.sections.skills}</h2>
       </motion.div>
-      <div className="space-y-6">
-        {CATEGORIES.map((category) => {
+      <div className="border-b border-white/10">
+        {CATEGORIES.map((category, catIdx) => {
           const skillsInCategory = SKILLS.filter((s) => s.category === category);
           if (skillsInCategory.length === 0) return null;
 
           return (
-            <div key={category}>
-              <p className="font-mono text-xs uppercase tracking-widest text-white/60 mb-3 px-2">{t.skillCategories[category]}</p>
-              <div className="flex flex-wrap gap-2 px-2">
+            <motion.div
+              key={category}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="group grid gap-3 border-t border-white/10 py-6 sm:py-7 md:grid-cols-[56px_200px_1fr] md:items-baseline md:gap-6"
+            >
+              <span aria-hidden className="font-mono text-xs tracking-widest text-accent">
+                {String(catIdx + 1).padStart(2, '0')}
+              </span>
+              <h3 className="font-display text-xl font-bold uppercase tracking-tight text-white/85 transition-colors group-hover:text-white md:text-2xl">
+                {t.skillCategories[category]}
+              </h3>
+              <div className="flex flex-wrap gap-2">
                 {skillsInCategory.map((skill, idx) => {
                   const Icon = ICONS[skill.icon || ''] || Code;
                   const dots = LEVEL_DOTS[skill.level];
@@ -113,7 +125,7 @@ export default function SkillsGrid() {
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>

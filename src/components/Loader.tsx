@@ -22,9 +22,9 @@ export default function Loader({ name }: { name: string }) {
 
   return (
     <motion.div
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0, filter: 'blur(4px)' }}
-      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+      initial={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+      exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+      transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-bg-dark text-white overflow-hidden px-4"
       role="status"
       aria-label={t.loaderAria(name)}

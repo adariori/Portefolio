@@ -37,7 +37,7 @@ export default function StickyNav() {
           className="fixed top-0 inset-x-0 z-40 bg-bg-dark/80 backdrop-blur-md border-b border-white/5"
           aria-label={t.nav.ariaLabel}
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between sm:justify-center gap-6">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between sm:justify-center gap-6">
             {/* Mobile menu toggle — the full link list is desktop-only (below),
                 so mobile visitors reach the same anchors through this panel
                 instead of losing them entirely. */}
