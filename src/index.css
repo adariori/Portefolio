@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -29,7 +29,17 @@
   }
   
   h1, h2, h3 {
-    @apply font-display;
+    @apply font-display font-bold;
+    /* Space Grotesk variable tops out at 700 — ask for the true max weight
+       instead of a browser-synthesised faux-black, and tighten display
+       tracking slightly so big titles read as designed, not default. */
+    letter-spacing: -0.015em;
+    font-synthesis-weight: none;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   a:focus-visible,
