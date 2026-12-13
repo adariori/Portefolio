@@ -1,12 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;900&family=Bungee+Outline&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;900&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --font-outline: "Bungee Outline", cursive;
-  
+
   --color-accent: #2563EB;
   /* Lighter, higher-contrast blue for text on the dark background — the
      saturated --color-accent reads great on buttons/icons but is too low
@@ -31,6 +30,25 @@
   
   h1, h2, h3 {
     @apply font-display;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-accent-light);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Decorative outline headings drawn with the display font instead of a
+     dedicated outline typeface: keeps one less font request while the stroke
+     scales with the text size. */
+  .font-outline {
+    font-family: var(--font-display);
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.04em currentColor;
   }
 }
 

@@ -1,15 +1,15 @@
 import { Skill, Experience, Education, Project, Certification, Value, Service } from './types';
 
 export const PROFILE = {
-  firstName: "Adéliyi 0. M.",
+  firstName: "Adéliyi O. M.",
   lastName: "ARIORI OLOROUNKO",
   title: {
     fr: "Développeur Fullstack Junior · React / Laravel · API REST",
     en: "Junior Full-Stack Developer · React / Laravel · REST API",
   },
   about: {
-    fr: "Développeur fullstack basé à Cotonou, Bénin.\nJe conçois des applications web complètes : front React, back Laravel/PHP, bases MySQL et PostgreSQL, avec API REST sécurisées, tests automatisés et déploiement continu.\n\nProjets : sites vitrines, back-offices, menus numériques, apps de gestion, tous documentés sur GitHub, la plupart en ligne.\n\nÉtudiant en Architecture Logicielle à ESGIS, disponible pour un stage, une alternance ou un poste junior (à distance ou sur place).",
-    en: "Full-stack developer based in Cotonou, Benin.\nI build complete web applications: React front-end, Laravel/PHP back-end, MySQL and PostgreSQL databases, with secured REST APIs, automated tests and continuous deployment.\n\nProjects: showcase sites, admin back-offices, digital menus, management apps, all documented on GitHub, most of them live.\n\nSoftware Architecture student at ESGIS, available for an internship, a work-study program or a junior role (remote or on-site).",
+    fr: "Développeur fullstack basé à Cotonou, Bénin.\nJe conçois des applications web complètes : front React, back Laravel/PHP, bases MySQL et PostgreSQL, avec API REST sécurisées, tests automatisés et déploiement continu.\n\nProjets : sites vitrines, back-offices, menus numériques, apps de gestion, tous documentés sur GitHub, la plupart en ligne.\n\nÉtudiant en licence Architecture logicielle à ESGIS, disponible pour un stage, une alternance, un poste junior ou une mission freelance (à distance ou sur place).",
+    en: "Full-stack developer based in Cotonou, Benin.\nI build complete web applications: React front-end, Laravel/PHP back-end, MySQL and PostgreSQL databases, with secured REST APIs, automated tests and continuous deployment.\n\nProjects: showcase sites, admin back-offices, digital menus, management apps, all documented on GitHub, most of them live.\n\nSoftware Architecture student at ESGIS, available for an internship, a work-study program, a junior role or freelance work (remote or on-site).",
   },
   contact: {
     phone: "+229 01 61 87 32 98",
@@ -164,14 +164,14 @@ export const EDUCATIONS: Education[] = [
   {
     period: '2025 - 2026',
     degree: {
-      fr: 'Licence Informatique, option Architecture Logicielle (AL) — ESGIS (en cours)',
+      fr: 'Licence en informatique, option Architecture logicielle (AL) — ESGIS (en cours)',
       en: 'Computer Science Degree, Software Architecture (AL) track — ESGIS (in progress)',
     },
   },
   {
     period: '2025 - 2026',
     degree: {
-      fr: 'Licence Anglais — FLLAC (en cours, 3e année)',
+      fr: 'Licence en anglais — FLLAC (en cours, 3e année)',
       en: 'English Degree — FLLAC (in progress, 3rd year)',
     },
   },

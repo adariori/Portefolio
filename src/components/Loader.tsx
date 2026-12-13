@@ -76,7 +76,7 @@ export default function Loader({ name }: { name: string }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: nameDelay, duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
-            className="pt-1 text-base sm:text-lg font-black uppercase tracking-tight text-accent-light font-outline terminal-cursor"
+            className="pt-1 text-base sm:text-lg font-black uppercase tracking-tight text-accent-light font-display terminal-cursor"
           >
             {name}
           </motion.div>

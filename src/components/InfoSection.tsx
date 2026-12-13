@@ -49,7 +49,7 @@ export default function InfoSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2 + Math.min(about.length * 0.018, 2.5) + 0.2 }}
-            className="mt-4 text-white/40 flex flex-wrap items-center gap-2"
+            className="mt-4 text-white/60 flex flex-wrap items-center gap-2"
           >
             <span>Contact</span>
             <a

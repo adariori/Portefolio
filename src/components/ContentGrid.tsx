@@ -55,8 +55,8 @@ export default function ContentGrid() {
                 className="absolute -left-[27px] top-1 h-5 w-5 rounded-full bg-accent border-[3px] border-bg-dark"
               />
               <h3 className="text-xl font-black uppercase leading-tight">{exp.role[lang]}</h3>
-              <p className="text-white/40 font-mono text-[10px] tracking-widest mt-1 uppercase">{exp.company[lang]}</p>
-              <p className="text-white/30 text-[10px] uppercase tracking-tighter mt-1">{exp.period[lang]}</p>
+              <p className="text-white/60 font-mono text-[10px] tracking-widest mt-1 uppercase">{exp.company[lang]}</p>
+              <p className="text-white/50 text-[10px] uppercase tracking-tighter mt-1">{exp.period[lang]}</p>
               <p className="text-white/55 text-sm leading-relaxed mt-3 whitespace-pre-line">{exp.description[lang]}</p>
             </motion.div>
           ))}
