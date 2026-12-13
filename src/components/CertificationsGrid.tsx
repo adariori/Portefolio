@@ -39,7 +39,7 @@ export default function CertificationsGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ delay: idx * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent-light/30 p-5 transition-colors"
+            className="rounded-xl border border-white/5 bg-white/[0.02] hover:border-accent-light/40 hover:shadow-[0_18px_45px_-16px_rgba(37,99,235,0.4)] p-5 transition-[border-color,box-shadow] duration-300"
           >
             <h3 className="text-white/90 font-bold mb-1">{cert.name[lang]}</h3>
             {cert.issuer && (

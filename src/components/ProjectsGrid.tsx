@@ -43,7 +43,7 @@ export default function ProjectsGrid() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ delay: idx * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -4 }}
-            className="group relative rounded-xl overflow-hidden border border-white/5 bg-white/[0.02] hover:border-accent-light/30 transition-colors"
+            className="group relative rounded-xl overflow-hidden border border-white/5 bg-white/[0.02] hover:border-accent-light/40 hover:shadow-[0_24px_60px_-18px_rgba(37,99,235,0.45)] transition-[border-color,box-shadow] duration-300"
           >
             {/* Stretched primary link — opens the live demo (falls back to the repo) */}
             <a
