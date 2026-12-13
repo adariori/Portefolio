@@ -71,7 +71,7 @@ export default function SkillsGrid() {
         >
           <Settings size={20} />
         </motion.div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter text-accent-light/20 font-outline">{t.sections.skills}</h2>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter text-accent-light/20 font-outline">{t.sections.skills}</h2>
       </motion.div>
       <div className="space-y-6">
         {CATEGORIES.map((category) => {

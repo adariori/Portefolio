@@ -61,8 +61,8 @@ void main() {
   vec3 base = mix(vec3(0.039, 0.059, 0.118), vec3(0.063, 0.106, 0.220), uv.y);
   vec3 accent = vec3(0.145, 0.388, 0.922);
   vec3 col = base;
-  col += accent * (neb * 0.10 + halo * 0.16 + near * 0.22);
-  col += accent * line * (0.10 + near * 0.55);
+  col += accent * (neb * 0.10 + halo * 0.20 + near * 0.28);
+  col += accent * line * (0.12 + near * 0.70);
 
   // Fade to the page background at the edges so the canvas never shows a seam.
   float edge = smoothstep(0.0, 0.16, uv.x) * smoothstep(1.0, 0.84, uv.x)
