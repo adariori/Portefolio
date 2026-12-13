@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   --color-accent: #2563EB;
@@ -11,8 +11,8 @@
      saturated --color-accent reads great on buttons/icons but is too low
      contrast (~3:1) for body-ish text on bg-dark. This hits ~6.8:1. */
   --color-accent-light: #60A5FA;
-  --color-bg-dark: #0F172A;
-  --color-card-dark: #1E293B;
+  --color-bg-dark: #0A0F1E;
+  --color-card-dark: #131E33;
 }
 
 @layer base {
@@ -49,6 +49,26 @@
     font-family: var(--font-display);
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 0.04em currentColor;
+  }
+
+  /* Static hero composition: same halo/grid intent as the WebGL layer,
+     drawn with gradients so mobile and reduced-motion still get the poster. */
+  .hero-poster {
+    background:
+      radial-gradient(ellipse 55% 45% at 72% 30%, rgba(37, 99, 235, 0.28), transparent 70%),
+      radial-gradient(ellipse 40% 32% at 12% 78%, rgba(96, 165, 250, 0.12), transparent 70%),
+      linear-gradient(180deg, #0d1730 0%, #0a0f1e 55%, #0a0f1e 100%);
+  }
+  .hero-poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 78%);
   }
 }
 

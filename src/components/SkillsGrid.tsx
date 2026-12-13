@@ -95,7 +95,7 @@ export default function SkillsGrid() {
                       whileHover={{ y: -2 }}
                       role="group"
                       aria-label={`${skill.name[lang]} : ${t.skillLevels[skill.level]}`}
-                      className="group flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 hover:border-accent-light/40 hover:bg-white/[0.08] px-3 py-2 transition-colors"
+                      className="group flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 hover:border-accent-light/50 hover:bg-white/[0.08] hover:shadow-[0_10px_28px_-8px_rgba(37,99,235,0.5)] px-3 py-2 transition-[border-color,background-color,box-shadow] duration-300"
                     >
                       <Icon aria-hidden size={15} className="text-accent shrink-0" />
                       <span className="text-xs font-bold uppercase tracking-wide text-white/80 group-hover:text-white transition-colors">

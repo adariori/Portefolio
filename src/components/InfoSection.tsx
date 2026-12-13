@@ -21,7 +21,7 @@ export default function InfoSection() {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6 }}
-        className="bg-card-dark rounded-xl border border-white/5 overflow-hidden shadow-2xl"
+        className="bg-card-dark rounded-xl border border-accent-light/25 overflow-hidden shadow-[0_0_70px_rgba(37,99,235,0.14),0_25px_50px_-12px_rgba(0,0,0,0.6)]"
       >
         <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
           <motion.div whileHover={{ scale: 1.3 }} className="h-3 w-3 rounded-full bg-red-500/50" />

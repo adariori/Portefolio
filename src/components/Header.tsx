@@ -4,6 +4,7 @@ import { Github, Linkedin, Download, Languages } from 'lucide-react';
 import { PROFILE } from '../data';
 import { useLanguage } from '../i18n';
 import MagneticLink from './MagneticLink';
+import ShaderHero from './ShaderHero';
 
 // Explicit escape (not a literal space typed in source) so there is no
 // ambiguity about which character this is: U+00A0 non-breaking space.
@@ -79,12 +80,13 @@ export default function Header() {
   };
 
   return (
-    <header className="flex flex-col md:flex-row justify-between items-center md:items-end gap-8 mb-16 text-center md:text-left">
-      <div className="space-y-4 w-full md:w-auto">
+    <header className="relative isolate flex flex-col md:flex-row justify-between items-center md:items-end gap-8 overflow-hidden rounded-3xl border border-white/10 px-5 py-10 sm:px-10 mb-16 text-center md:text-left">
+      <ShaderHero />
+      <div className="relative z-10 space-y-4 w-full md:w-auto">
         <div className="space-y-0">
           {/* Fluid clamp instead of a fixed 10rem jump at lg: — scales with the
               viewport but caps out so it stays proportional on large/fullscreen screens. */}
-          <h1 className="text-[clamp(2.5rem,6vw,6.5rem)] font-black tracking-tight uppercase leading-[0.85] md:leading-[0.75] mb-2 flex flex-col md:flex-row gap-2 md:gap-4 items-center md:items-start justify-center md:justify-start">
+          <h1 className="text-[clamp(2.5rem,min(6vw,10vh),6.5rem)] font-bold tracking-tight uppercase leading-[0.9] mb-2 flex flex-col md:flex-row gap-2 md:gap-4 items-center md:items-start justify-center md:justify-start">
             <KineticWord text={PROFILE.firstName} delayOffset={0.1} className="font-display text-white" />
             <KineticWord text={PROFILE.lastName} delayOffset={0.1 + PROFILE.firstName.length * 0.035} className="font-display text-accent-light" />
           </h1>
@@ -149,7 +151,7 @@ export default function Header() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ perspective: 600 }}
-        className="relative group cursor-pointer mx-auto md:mx-0 md:mr-12 mt-4 md:mt-0"
+        className="relative z-10 group cursor-pointer mx-auto md:mx-0 md:mr-12 mt-4 md:mt-0"
       >
         <motion.div
           style={{ rotateX: springX, rotateY: springY }}
