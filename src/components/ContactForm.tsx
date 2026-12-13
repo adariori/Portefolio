@@ -16,9 +16,12 @@ import {
 import { PROFILE } from '../data';
 import { useLanguage } from '../i18n';
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined;
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined;
+// EmailJS identifiers are public by design (shipped to the browser in every
+// build). VITE_EMAILJS_* env vars, when set (e.g. in Vercel), take priority;
+// the fallbacks below keep the form working in production without them.
+const EMAILJS_SERVICE_ID = (import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined) ?? '"service_crkm82q"';
+const EMAILJS_TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined) ?? '"template_2a4p7ya"';
+const EMAILJS_PUBLIC_KEY = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined) ?? '"CufltxoDf_pU-mWOH"';
 
 type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error' | 'mailto';
 
