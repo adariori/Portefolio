@@ -16,7 +16,7 @@ export default function Footer() {
       >
         <a
           href="#contact"
-          className="font-outline tracking-wider text-white/80 min-w-0 break-words underline decoration-accent-light/40 underline-offset-4 hover:decoration-accent-light hover:text-white transition-colors"
+          className="font-display tracking-wider text-white/90 min-w-0 break-words underline decoration-accent-light/40 underline-offset-4 hover:decoration-accent-light hover:text-white transition-colors"
         >
           {t.footer.cta}
         </a>

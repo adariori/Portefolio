@@ -60,11 +60,16 @@ const UI = {
       view: (name: string) => `Voir le projet ${name}`,
       viewCode: (name: string) => `Voir le code source de ${name} sur GitHub`,
     },
+    projectsCta: {
+      title: 'Un projet en tête ?',
+      text: 'Discutons de ce que vous voulez construire — réponse sous 24h.',
+      button: 'Me contacter',
+    },
     contactForm: {
       available: 'Disponible pour de nouveaux projets',
       unavailable: 'Actuellement indisponible',
       heading: 'Travaillons ensemble',
-      intro: 'Disponible pour un stage, une alternance ou une mission freelance. Je réponds sous 24h.',
+      intro: 'Disponible pour un stage, une alternance, un poste junior ou une mission freelance. Je réponds sous 24h.',
       nameLabel: 'Nom',
       namePlaceholder: 'Votre nom',
       emailLabel: 'Email',
@@ -75,6 +80,12 @@ const UI = {
       send: 'Envoyer',
       sent: 'Message envoyé, merci !',
       error: (email: string) => `Échec de l'envoi, réessayez ou écrivez à ${email}`,
+      mailtoNotice: 'Ouverture de votre messagerie pour finaliser l’envoi.',
+    },
+    contactAside: {
+      title: 'Contact direct',
+      location: 'Cotonou, Bénin',
+      response: 'Réponse sous 24h',
     },
     footer: {
       cta: 'Discutons de votre prochain projet',
@@ -137,11 +148,16 @@ const UI = {
       view: (name: string) => `View the ${name} project`,
       viewCode: (name: string) => `View ${name}'s source code on GitHub`,
     },
+    projectsCta: {
+      title: 'Have a project in mind?',
+      text: "Let's talk about what you want to build — I reply within 24h.",
+      button: 'Get in touch',
+    },
     contactForm: {
       available: 'Available for new projects',
       unavailable: 'Currently unavailable',
       heading: "Let's work together",
-      intro: 'Available for an internship, work-study program or freelance work. I reply within 24h.',
+      intro: 'Available for an internship, a work-study program, a junior role or freelance work. I reply within 24h.',
       nameLabel: 'Name',
       namePlaceholder: 'Your name',
       emailLabel: 'Email',
@@ -152,6 +168,12 @@ const UI = {
       send: 'Send',
       sent: 'Message sent, thank you!',
       error: (email: string) => `Failed to send, please retry or write to ${email}`,
+      mailtoNotice: 'Opening your mail app to finish sending.',
+    },
+    contactAside: {
+      title: 'Direct contact',
+      location: 'Cotonou, Benin',
+      response: 'Reply within 24h',
     },
     footer: {
       cta: "Let's discuss your next project",

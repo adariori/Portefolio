@@ -80,7 +80,7 @@ export default function SkillsGrid() {
 
           return (
             <div key={category}>
-              <p className="font-mono text-xs uppercase tracking-widest text-white/40 mb-3 px-2">{t.skillCategories[category]}</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-white/60 mb-3 px-2">{t.skillCategories[category]}</p>
               <div className="flex flex-wrap gap-2 px-2">
                 {skillsInCategory.map((skill, idx) => {
                   const Icon = ICONS[skill.icon || ''] || Code;

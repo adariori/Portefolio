@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Analytics } from '@vercel/analytics/react';
 import Loader from './components/Loader';
 import StickyNav from './components/StickyNav';
@@ -50,6 +50,7 @@ export default function App() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen w-full overflow-x-hidden bg-bg-dark text-white selection:bg-accent selection:text-black font-sans">
       {/* Skip-link: invisible until keyboard-focused, lets keyboard/screen-reader
           users jump straight past the loader/header to the content. */}
@@ -103,5 +104,6 @@ export default function App() {
 
       <Analytics />
     </div>
+    </MotionConfig>
   );
 }
