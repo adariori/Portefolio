@@ -1,17 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import emailjs from '@emailjs/browser';
 import {
-  Send,
-  MessageSquare,
-  CheckCircle2,
-  AlertCircle,
-  Phone,
-  Mail,
-  Github,
-  Linkedin,
-  MapPin,
-  Clock,
+  Send, CheckCircle2, AlertCircle, Phone, Mail, Github, Linkedin, MapPin, Clock, Copy, Check,
 } from 'lucide-react';
 import { PROFILE } from '../data';
 import { useLanguage } from '../i18n';
@@ -27,6 +18,68 @@ type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error' | 'mailto';
 
 const gmailComposeUrl = (email: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+
+// Floating label: the label lives inside the field and lifts when focused or
+// filled. It is a real <label> — the input has no visible placeholder.
+function Field({ id, label, filled, children }: { id: string; label: string; filled: boolean; children: ReactNode }) {
+  const up = filled;
+  return (
+    <div className="group relative">
+      {children}
+      <label
+        htmlFor={id}
+        className={`pointer-events-none absolute left-4 transition-all duration-200 ${
+          up
+            ? 'top-1.5 text-[11px] uppercase tracking-wide text-accent'
+            : 'top-3 text-sm text-dim group-focus-within:top-1.5 group-focus-within:text-[11px] group-focus-within:uppercase group-focus-within:tracking-wide group-focus-within:text-accent'
+        }`}
+      >
+        {label}
+      </label>
+    </div>
+  );
+}
+
+function EmailCopy() {
+  const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.contact.email);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = PROFILE.contact.email;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <div className="mb-16 flex flex-wrap items-center gap-5">
+      <a
+        href={gmailComposeUrl(PROFILE.contact.email)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all font-display text-[clamp(1.5rem,5vw,3.5rem)] font-bold leading-tight text-text bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[0_100%] bg-no-repeat pb-1 transition-[background-size] duration-500 hover:bg-[length:100%_2px]"
+      >
+        {PROFILE.contact.email}
+      </a>
+      <button
+        type="button"
+        onClick={copy}
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-dim transition-colors hover:border-accent hover:text-accent"
+      >
+        {copied ? <Check aria-hidden size={16} className="text-ok" /> : <Copy aria-hidden size={16} />}
+        {copied ? t.contact.copied : t.contact.copy}
+      </button>
+    </div>
+  );
+}
 
 export default function ContactForm() {
   const { t } = useLanguage();
@@ -54,7 +107,7 @@ export default function ContactForm() {
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         { name, email, message, to_email: PROFILE.contact.email },
-        { publicKey: EMAILJS_PUBLIC_KEY }
+        { publicKey: EMAILJS_PUBLIC_KEY },
       );
       setStatus('sent');
       setName('');
@@ -65,158 +118,89 @@ export default function ContactForm() {
     }
   };
 
-  const inputClass =
-    'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-accent-light/50 focus:bg-white/[0.07] transition-colors';
-  const labelClass = 'block text-xs font-mono uppercase tracking-widest text-white/60 mb-2';
+  const inputBase =
+    'w-full rounded-lg border border-line bg-surface px-4 pb-2 pt-5 text-sm text-text outline-none transition-colors focus:border-accent';
 
   return (
-    <section id="contact" className="mt-16 sm:mt-24 scroll-mt-24">
-      <motion.div
-        initial={{ opacity: 0, x: -12 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center gap-4 mb-6 sm:mb-10"
-      >
-        <div aria-hidden className="h-10 w-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent">
-          <MessageSquare size={20} />
-        </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter text-accent-light/20 font-outline">{t.sections.contact}</h2>
-      </motion.div>
+    <section id="contact" className="scroll-mt-24 py-24 md:py-40">
+      <div className="mb-6 flex items-center justify-between">
+        <h2 className="type-h2 text-text">{t.sections.contact}</h2>
+        <span className="type-label hidden text-dim sm:block">{t.contactAside.location}</span>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-2xl mb-6 sm:mb-8"
-      >
-        <p className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent mb-3">
-          <span className={`h-2 w-2 rounded-full ${PROFILE.available ? 'bg-emerald-400 animate-pulse' : 'bg-white/30'}`} />
-          {PROFILE.available ? t.contactForm.available : t.contactForm.unavailable}
-        </p>
-        <h3 className="text-3xl sm:text-5xl font-bold text-white mb-4 leading-tight">{t.contactForm.heading}</h3>
-        <p className="text-white/60 text-sm sm:text-base leading-relaxed">
-          {t.contactForm.intro}
-        </p>
-      </motion.div>
+      <p className="mb-10 flex items-center gap-2 text-dim">
+        <span aria-hidden className={`h-2 w-2 rounded-full ${PROFILE.available ? 'bg-ok' : 'bg-dim'}`} />
+        {PROFILE.available ? t.contactForm.available : t.contactForm.unavailable}
+      </p>
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+      {/* Email immense + copier */}
+      <EmailCopy />
+
+      <div className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
         <motion.form
           onSubmit={handleSubmit}
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative bg-card-dark rounded-xl border border-white/5 p-5 sm:p-8 space-y-5 shadow-2xl"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-5"
         >
           <div aria-hidden className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
             <label htmlFor="contact-website">Ne pas remplir</label>
-            <input
-              id="contact-website"
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              value={honeypot}
-              onChange={(e) => setHoneypot(e.target.value)}
-            />
+            <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="contact-name" className={labelClass}>{t.contactForm.nameLabel}</label>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field id="contact-name" label={t.contactForm.nameLabel} filled={name !== ''}>
               <input
-                id="contact-name"
-                name="name"
-                type="text"
-                required
-                autoComplete="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t.contactForm.namePlaceholder}
-                className={inputClass}
+                id="contact-name" name="name" type="text" required autoComplete="name"
+                value={name} onChange={(e) => setName(e.target.value)}
+                className={inputBase}
               />
-            </div>
-            <div>
-              <label htmlFor="contact-email" className={labelClass}>{t.contactForm.emailLabel}</label>
+            </Field>
+            <Field id="contact-email" label={t.contactForm.emailLabel} filled={email !== ''}>
               <input
-                id="contact-email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                inputMode="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t.contactForm.emailPlaceholder}
-                className={inputClass}
+                id="contact-email" name="email" type="email" required autoComplete="email" inputMode="email"
+                value={email} onChange={(e) => setEmail(e.target.value)}
+                className={inputBase}
               />
-            </div>
+            </Field>
           </div>
-          <div>
-            <label htmlFor="contact-message" className={labelClass}>{t.contactForm.messageLabel}</label>
+
+          <Field id="contact-message" label={t.contactForm.messageLabel} filled={message !== ''}>
             <textarea
-              id="contact-message"
-              name="message"
-              required
-              rows={4}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t.contactForm.messagePlaceholder}
-              className={`${inputClass} resize-none`}
+              id="contact-message" name="message" required rows={4}
+              value={message} onChange={(e) => setMessage(e.target.value)}
+              className={`${inputBase} resize-none`}
             />
-          </div>
+          </Field>
 
-          <div className="flex flex-wrap items-center gap-4 pt-1">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <motion.button
               type="submit"
               disabled={status === 'sending'}
-              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-              className="flex items-center gap-2 bg-accent hover:bg-accent-light disabled:opacity-60 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-lg transition-colors"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition-colors disabled:opacity-60"
             >
               <Send aria-hidden size={16} />
               {status === 'sending' ? t.contactForm.sending : t.contactForm.send}
             </motion.button>
 
-            <div role="status" aria-live="polite" className="flex-1 min-w-0">
+            <div role="status" aria-live="polite" className="min-w-0 flex-1">
               <AnimatePresence mode="wait">
                 {status === 'sent' && (
-                  <motion.p
-                    key="sent"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="flex items-center gap-1.5 text-emerald-400 text-xs sm:text-sm"
-                  >
-                    <CheckCircle2 aria-hidden size={16} />
-                    {t.contactForm.sent}
+                  <motion.p key="sent" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-1.5 text-ok text-sm">
+                    <CheckCircle2 aria-hidden size={16} /> {t.contactForm.sent}
                   </motion.p>
                 )}
                 {status === 'error' && (
-                  <motion.p
-                    key="error"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="flex items-center gap-1.5 text-red-400 text-xs sm:text-sm"
-                  >
-                    <AlertCircle aria-hidden size={16} />
-                    {t.contactForm.error(PROFILE.contact.email)}
+                  <motion.p key="error" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-1.5 text-accent text-sm">
+                    <AlertCircle aria-hidden size={16} /> {t.contactForm.error(PROFILE.contact.email)}
                   </motion.p>
                 )}
                 {status === 'mailto' && (
-                  <motion.p
-                    key="mailto"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="flex items-center gap-1.5 text-accent-light text-xs sm:text-sm"
-                  >
-                    <Mail aria-hidden size={16} />
-                    {t.contactForm.mailtoNotice}
+                  <motion.p key="mailto" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-1.5 text-dim text-sm">
+                    <Mail aria-hidden size={16} /> {t.contactForm.mailtoNotice}
                   </motion.p>
                 )}
               </AnimatePresence>
@@ -224,51 +208,38 @@ export default function ContactForm() {
           </div>
         </motion.form>
 
-        <motion.aside
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="bg-card-dark rounded-xl border border-white/5 p-5 sm:p-8 shadow-2xl h-fit"
-        >
-          <h3 className="text-xs font-mono uppercase tracking-widest text-white/60 mb-4">{t.contactAside.title}</h3>
-          <ul className="space-y-3 text-sm">
+        {/* Contact direct */}
+        <aside className="space-y-6">
+          <h3 className="type-label text-dim">{t.contactAside.title}</h3>
+          <ul className="space-y-4 text-sm">
             <li>
-              <a href={`tel:${PROFILE.contact.phone}`} className="flex items-center gap-3 text-white/60 hover:text-accent-light transition-colors">
-                <Phone aria-hidden size={16} className="text-accent shrink-0" />
-                <span className="font-mono tracking-tight break-all">{PROFILE.contact.phone}</span>
+              <a href={`tel:${PROFILE.contact.phone}`} className="group flex items-center gap-3 text-dim transition-colors hover:text-accent">
+                <Phone aria-hidden size={16} className="text-accent" />
+                <span className="font-mono">{PROFILE.contact.phone}</span>
               </a>
             </li>
             <li>
-              <a href={gmailComposeUrl(PROFILE.contact.email)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/60 hover:text-accent-light transition-colors">
-                <Mail aria-hidden size={16} className="text-accent shrink-0" />
-                <span className="font-mono tracking-tight break-all">{PROFILE.contact.email}</span>
+              <a href={`https://github.com/${PROFILE.contact.github}`} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 text-dim transition-colors hover:text-accent">
+                <Github aria-hidden size={16} className="text-accent" />
+                <span className="font-mono">github/{PROFILE.contact.github}</span>
               </a>
             </li>
             <li>
-              <a href={`https://github.com/${PROFILE.contact.github}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/60 hover:text-accent-light transition-colors">
-                <Github aria-hidden size={16} className="text-accent shrink-0" />
-                <span className="font-mono tracking-tight">github/{PROFILE.contact.github}</span>
-              </a>
-            </li>
-            <li>
-              <a href={`https://linkedin.com/in/${PROFILE.contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/60 hover:text-accent-light transition-colors">
-                <Linkedin aria-hidden size={16} className="text-accent shrink-0" />
-                <span className="font-mono tracking-tight">linkedin/{PROFILE.contact.linkedin}</span>
+              <a href={`https://linkedin.com/in/${PROFILE.contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 text-dim transition-colors hover:text-accent">
+                <Linkedin aria-hidden size={16} className="text-accent" />
+                <span className="font-mono">linkedin/{PROFILE.contact.linkedin}</span>
               </a>
             </li>
           </ul>
-          <div className="mt-6 space-y-2 border-t border-white/5 pt-5 text-xs text-white/55">
+          <div className="space-y-2 border-t border-line pt-5 text-xs text-dim">
             <p className="flex items-center gap-2">
-              <MapPin aria-hidden size={14} className="text-accent shrink-0" />
-              {t.contactAside.location}
+              <MapPin aria-hidden size={14} className="text-accent" /> {t.contactAside.location}
             </p>
             <p className="flex items-center gap-2">
-              <Clock aria-hidden size={14} className="text-accent shrink-0" />
-              {t.contactAside.response}
+              <Clock aria-hidden size={14} className="text-accent" /> {t.contactAside.response}
             </p>
           </div>
-        </motion.aside>
+        </aside>
       </div>
     </section>
   );

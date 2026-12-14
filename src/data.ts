@@ -58,7 +58,8 @@ export const PROJECTS: Project[] = [
     image: "/carré.webp",
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion"],
     demoUrl: "https://mlk-229.vercel.app/",
-    repoUrl: "https://github.com/adariori/Mlk-229-bar-lounge"
+    repoUrl: "https://github.com/adariori/Mlk-229-bar-lounge",
+    realClient: true
   },
   {
     name: "Fighting Spirit Karate Club",
@@ -69,7 +70,8 @@ export const PROJECTS: Project[] = [
     image: "/fighting-spirit.webp",
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion"],
     demoUrl: "https://karatesite.vercel.app/",
-    repoUrl: "https://github.com/adariori/Fighting-Spirit-Karate-Club"
+    repoUrl: "https://github.com/adariori/Fighting-Spirit-Karate-Club",
+    realClient: true
   },
   {
     name: "EventHub",

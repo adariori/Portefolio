@@ -1,35 +1,34 @@
 import { useState, useEffect } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from 'motion/react';
 import { Analytics } from '@vercel/analytics/react';
 import Loader from './components/Loader';
 import StickyNav from './components/StickyNav';
 import BackToTop from './components/BackToTop';
 import CustomCursor from './components/CustomCursor';
-import ShaderWorld from './components/ShaderWorld';
+import BackgroundLayers from './components/BackgroundLayers';
 import Header from './components/Header';
 import Marquee from './components/Marquee';
 import InfoSection from './components/InfoSection';
-import ContentGrid from './components/ContentGrid';
 import ProjectsGrid from './components/ProjectsGrid';
+import ContentGrid from './components/ContentGrid';
 import SkillsGrid from './components/SkillsGrid';
-import CertificationsGrid from './components/CertificationsGrid';
 import ExpertiseSection from './components/ExpertiseSection';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
-import { PROFILE } from './data';
 import { useLanguage } from './i18n';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+
+  // Scroll progress for the 2px accent bar at the very top.
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   useEffect(() => {
-    // Ties the loader to real page-load completion instead of a blind fixed
-    // delay: MIN_DISPLAY lets the boot animation finish even on a fast
-    // connection, while waiting for `load` avoids hiding the loader before
-    // images/assets are actually ready on a slow one. FALLBACK caps the
-    // wait so the loader can never hang indefinitely if `load` never fires.
-    const MIN_DISPLAY = 1700;
+    // Loader duration is tied to real completion (min 900ms for the "AA"
+    // stroke, capped by a fallback so it can never hang).
+    const MIN_DISPLAY = 900;
     const FALLBACK = 5000;
     const start = Date.now();
 
@@ -38,11 +37,8 @@ export default function App() {
       setTimeout(() => setLoading(false), remaining);
     };
 
-    if (document.readyState === 'complete') {
-      finish();
-    } else {
-      window.addEventListener('load', finish);
-    }
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', finish);
     const fallback = setTimeout(() => setLoading(false), FALLBACK);
 
     return () => {
@@ -53,51 +49,53 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* The persistent world: fixed behind every section, driven by scroll
-          progress + velocity. Content stays real HTML above it. */}
-      <ShaderWorld />
+      <BackgroundLayers />
 
-      <div className="relative z-10 min-h-screen w-full overflow-x-hidden text-white selection:bg-accent selection:text-white font-sans">
-        {/* Skip-link: invisible until keyboard-focused, lets keyboard/screen-reader
-            users jump straight past the loader/header to the content. */}
+      <div className="relative z-10 min-h-screen w-full overflow-x-hidden font-sans text-text">
         <a
           href="#main-content"
-          className="fixed left-4 top-4 z-[110] -translate-y-24 rounded-lg bg-accent px-4 py-2 text-sm font-bold uppercase tracking-wider text-white transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[110] -translate-y-24 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-transform focus:translate-y-0"
         >
           {t.skipLink}
         </a>
 
-        {/* Film grain: fixed compositing layer, never touches layout. */}
-        <div aria-hidden className="grain-overlay pointer-events-none fixed inset-0 z-[60]" />
+        {/* Barre de progression 2px accent */}
+        <motion.div
+          aria-hidden
+          style={{ scaleX: progress }}
+          className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
+        />
 
         <AnimatePresence mode="wait">
-          {loading && <Loader name={`${PROFILE.firstName} ${PROFILE.lastName}`} />}
+          {loading && <Loader />}
         </AnimatePresence>
 
         {!loading && <StickyNav />}
         {!loading && <BackToTop />}
         {!loading && <CustomCursor />}
 
-        <motion.main
+        <main
           id="main-content"
-          initial={{ opacity: 0 }}
-          // The loader curtain wipes away (clip-path) while the world behind
-          // it is already alive — content fades in under the wipe.
-          animate={{ opacity: loading ? 0 : 1 }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pt-12 md:pt-16"
+          className="mx-auto max-w-6xl px-5 sm:px-6"
         >
-          <Header />
-          <Marquee />
-          <InfoSection />
-          <ContentGrid />
-          <SkillsGrid />
-          <CertificationsGrid />
-          <ExpertiseSection />
-          <ProjectsGrid />
-          <ContactForm />
-          <Footer />
-        </motion.main>
+          {/* Language transition: content fades out/in on FR↔EN switch. */}
+          <motion.div
+            key={lang}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+          >
+            <Header />
+            <Marquee />
+            <InfoSection />
+            <ProjectsGrid />
+            <ContentGrid />
+            <SkillsGrid />
+            <ExpertiseSection />
+            <ContactForm />
+            <Footer />
+          </motion.div>
+        </main>
 
         <Analytics />
       </div>

@@ -1,8 +1,12 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 
-// Light magnetic pull — link drifts slightly toward the cursor, springs back
-// on leave. Shared across InfoSection (contact row) and Header (social icons).
+// Magnetic pull: the link leans toward the cursor within an 80px radius
+// (force 0.3), springing back on leave. Inertia is a MotionValue spring —
+// no React re-render per frame.
+const RADIUS = 80;
+const FORCE = 0.3;
+
 export default function MagneticLink({
   href,
   target,
@@ -19,16 +23,22 @@ export default function MagneticLink({
   download?: boolean | string;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
+  const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 200, damping: 18 });
-  const springY = useSpring(y, { stiffness: 200, damping: 18 });
+  const springX = useSpring(x, { stiffness: 120, damping: 18 });
+  const springY = useSpring(y, { stiffness: 120, damping: 18 });
 
   const handleMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (reduce) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
-    x.set((e.clientX - (rect.left + rect.width / 2)) * 0.25);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * 0.25);
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const dist = Math.hypot(dx, dy);
+    const strength = Math.max(0, 1 - dist / RADIUS) * FORCE;
+    x.set(dx * strength);
+    y.set(dy * strength);
   };
 
   const handleMouseLeave = () => {

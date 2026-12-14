@@ -33,7 +33,7 @@ export default function BackToTop() {
           whileTap={{ scale: 0.92 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           aria-label={t.backToTop}
-          className="fixed bottom-6 right-4 sm:right-6 z-40 h-11 w-11 flex items-center justify-center rounded-full bg-card-dark border border-white/10 text-white/60 shadow-2xl hover:text-accent-light hover:border-accent-light/40 transition-colors"
+          className="fixed bottom-6 right-4 sm:right-6 z-40 h-11 w-11 flex items-center justify-center rounded-full bg-surface border border-line text-dim shadow-2xl hover:text-accent hover:border-accent transition-colors"
         >
           <ArrowUp aria-hidden size={18} />
         </motion.button>
