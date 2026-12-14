@@ -3,128 +3,77 @@ import { SKILLS } from '../data';
 import type { Skill } from '../types';
 import { useLanguage } from '../i18n';
 import {
-  Settings,
-  Code,
-  Layout,
-  Palette,
-  Braces,
-  Server,
-  Boxes,
-  Atom,
-  Wind,
-  Layers,
-  Database,
-  Webhook,
-  KeyRound,
-  GitBranch,
-  Github,
-  Terminal,
-  Container,
-  FileCode2,
-  Coffee,
-  Cpu,
-  FlaskConical,
-  Workflow,
-  Rocket,
+  Layout, Palette, Braces, Server, Boxes, Atom, Wind, Layers, Database,
+  Webhook, KeyRound, GitBranch, Github, Terminal, Container, Code,
+  FileCode2, Coffee, Cpu, FlaskConical, Workflow, Rocket,
   type LucideIcon,
 } from 'lucide-react';
 
-// Named imports only — `import * as` would pull in the whole icon set
-// (1000+ icons) and defeat tree-shaking for a handful of icons actually
-// used. Add new skill icons here as SKILLS grows.
 const ICONS: Record<string, LucideIcon> = {
   Layout, Palette, Braces, Server, Boxes, Atom, Wind, Layers, Database,
   Webhook, KeyRound, GitBranch, Github, Terminal, Container, Code,
   FileCode2, Coffee, Cpu, FlaskConical, Workflow, Rocket,
 };
 
-// Rendered in this fixed order regardless of how SKILLS is sorted, so the
-// grouping stays predictable (Front-End first) even if entries are reordered.
-const CATEGORIES: Skill['category'][] = ['frontend', 'backend', 'tools', 'languages', 'notions'];
-
-// How many of the 3 level-dots light up — compact stand-in for the old
-// circular progress ring, still capped short of "full" even at "advanced"
-// so it never reads as a claim of total mastery.
-const LEVEL_DOTS: Record<Skill['level'], number> = {
-  beginner: 1,
-  intermediate: 2,
-  advanced: 3,
-};
+// 4 groups, no proficiency dots: the level is not the story, the stack is.
+const GROUPS: { key: string; cats: Skill['category'][] }[] = [
+  { key: 'frontend', cats: ['frontend'] },
+  { key: 'backend', cats: ['backend'] },
+  { key: 'tools', cats: ['tools'] },
+  { key: 'languages', cats: ['languages', 'notions'] },
+];
 
 export default function SkillsGrid() {
   const { lang, t } = useLanguage();
 
   return (
-    <section id="competences" className="scroll-mt-24">
-      <motion.div
-        initial={{ opacity: 0, x: -12 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center gap-4 mb-6 sm:mb-10"
-      >
-        <motion.div
-          aria-hidden
-          animate={{ rotate: 360 }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-          className="h-10 w-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent"
-        >
-          <Settings size={20} />
-        </motion.div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter text-accent-light/20 font-outline">{t.sections.skills}</h2>
-      </motion.div>
-      <div className="border-b border-white/10">
-        {CATEGORIES.map((category, catIdx) => {
-          const skillsInCategory = SKILLS.filter((s) => s.category === category);
-          if (skillsInCategory.length === 0) return null;
+    <section id="competences" className="scroll-mt-24 py-24 md:py-40">
+      <div className="mb-12 flex items-center justify-between">
+        <h2 className="type-h2 text-text">{t.sections.skills}</h2>
+      </div>
 
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {GROUPS.map((group, gi) => {
+          const skills = SKILLS.filter((s) => group.cats.includes(s.category));
+          const hasNotions = group.cats.includes('notions');
           return (
             <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 16 }}
+              key={group.key}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="group grid gap-3 border-t border-white/10 py-6 sm:py-7 md:grid-cols-[56px_200px_1fr] md:items-baseline md:gap-6"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: gi * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl border border-line bg-surface p-6"
             >
-              <span aria-hidden className="font-mono text-xs tracking-widest text-accent">
-                {String(catIdx + 1).padStart(2, '0')}
-              </span>
-              <h3 className="font-display text-xl font-bold uppercase tracking-tight text-white/85 transition-colors group-hover:text-white md:text-2xl">
-                {t.skillCategories[category]}
+              <h3 className="mb-5 font-display text-base font-bold uppercase tracking-wide text-text">
+                {t.skillCategories[group.key as keyof typeof t.skillCategories]}
               </h3>
-              <div className="flex flex-wrap gap-2">
-                {skillsInCategory.map((skill, idx) => {
+              <ul className="flex flex-col gap-2">
+                {skills.map((skill) => {
                   const Icon = ICONS[skill.icon || ''] || Code;
-                  const dots = LEVEL_DOTS[skill.level];
+                  const isNotion = skill.category === 'notions';
                   return (
-                    <motion.div
-                      key={skill.name.en}
-                      initial={{ opacity: 0, y: 8 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: idx * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                      whileHover={{ y: -2 }}
-                      role="group"
-                      aria-label={`${skill.name[lang]} : ${t.skillLevels[skill.level]}`}
-                      className="group flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 hover:border-accent-light/50 hover:bg-white/[0.08] hover:shadow-[0_10px_28px_-8px_rgba(37,99,235,0.5)] px-3 py-2 transition-[border-color,background-color,box-shadow] duration-300"
-                    >
-                      <Icon aria-hidden size={15} className="text-accent shrink-0" />
-                      <span className="text-xs font-bold uppercase tracking-wide text-white/80 group-hover:text-white transition-colors">
-                        {skill.name[lang]}
+                    <li key={skill.name.en}>
+                      <span className="group flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-[180ms] hover:-translate-y-0.5 hover:border hover:border-accent/40 hover:bg-surface-2">
+                        <Icon aria-hidden size={16} className="shrink-0 text-dim transition-colors group-hover:text-accent" />
+                        <span className="text-sm text-dim transition-colors group-hover:text-text">
+                          {skill.name[lang]}
+                        </span>
+                        {isNotion && (
+                          <span className="ml-auto font-mono text-[9px] uppercase tracking-wide text-dim/60">
+                            ✦
+                          </span>
+                        )}
                       </span>
-                      <span aria-hidden className="flex items-center gap-0.5">
-                        {[0, 1, 2].map((i) => (
-                          <span
-                            key={i}
-                            className={`h-1.5 w-1.5 rounded-full transition-colors ${i < dots ? 'bg-accent' : 'bg-white/15'}`}
-                          />
-                        ))}
-                      </span>
-                    </motion.div>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
+              {hasNotions && (
+                <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-wide text-dim/70">
+                  {t.skillCategories.notions}
+                </p>
+              )}
             </motion.div>
           );
         })}

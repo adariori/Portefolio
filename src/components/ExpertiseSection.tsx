@@ -1,8 +1,9 @@
-import { motion } from 'motion/react';
+import { useRef, type MouseEvent, type ReactNode } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { SERVICES, VALUES } from '../data';
 import { useLanguage } from '../i18n';
 import {
-  Globe, LayoutGrid, Atom, Sparkles, GraduationCap, ShieldCheck, Heart, Briefcase,
+  Globe, LayoutGrid, Atom, Sparkles, GraduationCap, ShieldCheck, Heart,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -10,71 +11,92 @@ const ICONS: Record<string, LucideIcon> = {
   Globe, LayoutGrid, Atom, Sparkles, GraduationCap, ShieldCheck, Heart,
 };
 
-// Services + Values merged into one sticky-stack chapter: each card pins at
-// the top of the viewport and the next card scrolls over it, so the section
-// reads as one continuous pile rather than two card grids. Cards are opaque
-// (bg-card-dark) precisely so the covered ones stay hidden underneath.
-export default function ExpertiseSection() {
-  const { lang, t } = useLanguage();
-  const cards = [
-    ...SERVICES.map((s) => ({ kind: 'service' as const, icon: s.icon, title: s.title, description: s.description })),
-    ...VALUES.map((v) => ({ kind: 'value' as const, icon: v.icon, title: v.title, description: v.description })),
-  ];
+// Spotlight card: a radial halo follows the cursor inside the card and lights
+// the border. Pure CSS vars driven from JS on mouse move — no re-render.
+function SpotlightCard({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (reduce || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    ref.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
 
   return (
-    <section id="services" className="scroll-mt-24 mt-16 sm:mt-24">
-      <motion.div
-        initial={{ opacity: 0, x: -12 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center gap-4 mb-4"
-      >
-        <div aria-hidden className="h-10 w-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent">
-          <Briefcase size={20} />
-        </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter text-accent-light/20 font-outline">
-          {t.sections.services}
-        </h2>
-      </motion.div>
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      className={`group relative overflow-hidden rounded-2xl border border-line bg-surface p-8 transition-colors duration-300 ${className}`}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: 'radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255,90,31,0.08), transparent 45%)',
+        }}
+      />
+      {children}
+    </div>
+  );
+}
 
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-2xl text-white/60 text-sm sm:text-base leading-relaxed mb-10 sm:mb-14"
-      >
-        {t.servicesIntro} {t.valuesIntro}
-      </motion.p>
+export default function ExpertiseSection() {
+  const { lang, t } = useLanguage();
 
-      <div className="space-y-6">
-        {cards.map((card, idx) => {
-          const Icon = ICONS[card.icon] || Sparkles;
+  return (
+    <section id="services" className="scroll-mt-24 py-24 md:py-40">
+      <div className="mb-6 flex items-center justify-between">
+        <h2 className="type-h2 text-text">{t.sections.services}</h2>
+      </div>
+      <p className="mb-12 max-w-[62ch] text-dim">{t.servicesIntro}</p>
+
+      <div className="grid gap-5 md:grid-cols-3">
+        {SERVICES.map((s, i) => {
+          const Icon = ICONS[s.icon] || Globe;
           return (
-            <article
-              key={`${card.kind}-${card.title.en}`}
-              className="sticky top-24 flex min-h-[46vh] flex-col justify-center rounded-2xl border border-white/10 bg-card-dark p-6 shadow-[0_-18px_50px_rgba(4,8,20,0.55)] sm:p-10"
-              style={{ zIndex: idx + 1 }}
+            <motion.div
+              key={s.title.en}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="flex items-start justify-between gap-4">
-                <span aria-hidden className="font-mono text-xs tracking-widest text-accent">
-                  {String(idx + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}
+              <SpotlightCard className="h-full min-h-[260px]">
+                <span aria-hidden className="font-mono text-xs text-accent">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-                  {card.kind === 'service' ? t.sections.services : t.sections.values}
-                </span>
+                <div className="mt-6 flex h-12 w-12 items-center justify-center rounded-xl bg-surface-2 text-accent">
+                  <Icon size={22} />
+                </div>
+                <h3 className="mt-5 font-display text-xl font-bold text-text">{s.title[lang]}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-dim">{s.description[lang]}</p>
+              </SpotlightCard>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* ---- Valeurs, éditoriales ---- */}
+      <div className="mt-20 border-t border-line">
+        {VALUES.map((v, i) => {
+          const Icon = ICONS[v.icon] || Sparkles;
+          return (
+            <motion.div
+              key={v.title.en}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ delay: i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="flex items-baseline gap-6 border-b border-line py-7"
+            >
+              <Icon aria-hidden size={18} className="shrink-0 text-accent" />
+              <div className="flex-1">
+                <h3 className="font-display text-lg font-bold text-text">{v.title[lang]}</h3>
+                <p className="mt-1 max-w-[58ch] text-[15px] leading-relaxed text-dim">{v.description[lang]}</p>
               </div>
-              <div aria-hidden className="mt-8 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/20 text-accent">
-                <Icon size={22} />
-              </div>
-              <h3 className="mt-5 text-2xl font-bold uppercase leading-tight sm:text-4xl">
-                {card.title[lang]}
-              </h3>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
-                {card.description[lang]}
-              </p>
-            </article>
+            </motion.div>
           );
         })}
       </div>

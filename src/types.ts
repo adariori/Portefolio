@@ -59,4 +59,6 @@ export interface Project {
   /** Optional link to the source repo, shown as a secondary action. */
   repoUrl?: string;
   tags?: string[];
+  /** True when built for a real client with ongoing support (badge "Client réel"). */
+  realClient?: boolean;
 }
