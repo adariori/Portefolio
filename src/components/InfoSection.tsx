@@ -53,10 +53,13 @@ export default function InfoSection() {
         </div>
 
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
+          initial="hidden"
+          whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          variants={{
+            hidden: { y: 20, opacity: 0 },
+            show: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+          }}
           className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]"
         >
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
@@ -72,10 +75,10 @@ export default function InfoSection() {
             <p className="whitespace-pre-line text-text/90">
               <motion.span
                 key={lang}
-                initial={{ clipPath: reduce ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)' }}
-                whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: Math.min(about.length * 0.018, 2.5), ease: 'linear' }}
+                variants={{
+                  hidden: { clipPath: reduce ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)' },
+                  show: { clipPath: 'inset(0 0% 0 0)', transition: { duration: Math.min(about.length * 0.018, 2.5), ease: 'linear' } },
+                }}
                 className="inline-block terminal-cursor"
               >
                 {about}

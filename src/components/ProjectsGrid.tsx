@@ -59,11 +59,17 @@ function ProjectCase({ proj, idx }: { proj: Project; idx: number; key?: string |
   const flipped = idx % 2 === 1;
 
   return (
+    <motion.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.15 }}
+    >
     <motion.article
       ref={cardRef}
-      initial={{ clipPath: 'inset(0 0 100% 0)' }}
-      whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-      viewport={{ once: true, amount: 0.15 }}
+      variants={{
+        hidden: { clipPath: 'inset(0 0 100% 0)' },
+        show: { clipPath: 'inset(0 0 0% 0)' },
+      }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       className="group relative grid gap-8 py-16 md:grid-cols-12 md:items-center md:gap-12 md:py-20"
     >
@@ -162,6 +168,7 @@ function ProjectCase({ proj, idx }: { proj: Project; idx: number; key?: string |
         </div>
       </div>
     </motion.article>
+    </motion.div>
   );
 }
 
