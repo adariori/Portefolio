@@ -60,7 +60,7 @@ export default function SkillsGrid() {
                           {skill.name[lang]}
                         </span>
                         {isNotion && (
-                          <span className="ml-auto font-mono text-[9px] uppercase tracking-wide text-dim/60">
+                          <span className="ml-auto font-mono text-xs uppercase tracking-wide text-dim/60">
                             ✦
                           </span>
                         )}
@@ -70,7 +70,7 @@ export default function SkillsGrid() {
                 })}
               </ul>
               {hasNotions && (
-                <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-wide text-dim/70">
+                <p className="mt-4 border-t border-line pt-3 font-mono text-xs uppercase tracking-wide text-dim/70">
                   {t.skillCategories.notions}
                 </p>
               )}

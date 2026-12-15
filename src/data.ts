@@ -1,8 +1,10 @@
 import { Skill, Experience, Education, Project, Certification, Value, Service } from './types';
 
 export const PROFILE = {
-  firstName: "Adéliyi O. M.",
-  lastName: "ARIORI OLOROUNKO",
+  displayName: "Adéliyi Ariori",
+  legalName: "ARIORI OLOROUNKO Adéliyi Odjouola Moshood",
+  firstName: "Adéliyi",
+  lastName: "Ariori",
   title: {
     fr: "Développeur Fullstack Junior · React / Laravel · API REST",
     en: "Junior Full-Stack Developer · React / Laravel · REST API",
@@ -29,28 +31,9 @@ export const PROFILE = {
 
 export const PROJECTS: Project[] = [
   {
-    name: "Braise Marine",
-    description: {
-      fr: "Le projet qui m'a valu ma certification en développement web (PHP/MySQL/JavaScript) : une application complète avec API backend et interface front-end — menu en ligne, commandes livraison/retrait, réservations de table et back-office de gestion pour un restaurant de grillades.",
-      en: "The project behind my PHP/MySQL/JavaScript web development certification: a complete application with a backend API and front-end interface — online menu, delivery/pickup orders, table reservations and an admin back-office for a grill restaurant.",
-    },
-    image: "/braise.webp",
-    tags: ["PHP", "MySQL", "PDO", "Tailwind CSS", "JavaScript"],
-    demoUrl: "https://braise-marine-8ic7.vercel.app/frontend/includes/index.php",
-    repoUrl: "https://github.com/adariori/braise_marine"
-  },
-  {
-    name: "Portfolio",
-    description: {
-      fr: "Ce portfolio lui-même : un site bilingue FR/EN avec un système de traduction fait maison, des animations Framer Motion élaborées, et une attention particulière portée à l'accessibilité (contraste, navigation clavier) et au référencement (SEO, données structurées).",
-      en: "This very portfolio: a bilingual FR/EN site with a hand-built translation system, elaborate Framer Motion animations, and close attention to accessibility (contrast, keyboard navigation) and SEO (structured data).",
-    },
-    image: "/portefolio.webp",
-    tags: ["React", "TypeScript", "Tailwind CSS", "Motion", "Vite"],
-    repoUrl: "https://github.com/adariori/Portefolio"
-  },
-  {
     name: "Le Carré Bar & Lounge",
+    tier: 1,
+    order: 1,
     description: {
       fr: "Le Carré devait réimprimer sa carte papier à chaque changement de prix ou de plat. J'ai créé un menu numérique accessible par QR code, avec commande directe sur WhatsApp — plus de carte à réimprimer, une mise à jour en quelques clics. J'assure encore aujourd'hui le suivi et les mises à jour du site.",
       en: "Le Carré had to reprint its paper menu every time a price or dish changed. I built a QR-code digital menu with direct WhatsApp ordering — no more reprinting, updates take minutes. I still handle ongoing updates and support for the site today.",
@@ -63,6 +46,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Fighting Spirit Karate Club",
+    tier: 1,
+    order: 2,
     description: {
       fr: "Ce dojo de Karaté Shotokan à Cotonou n'avait aucune présence en ligne pour informer les nouveaux pratiquants. J'ai conçu un site vitrine clair, présentant le sensei, les cours, les tarifs et les valeurs du club, pour lever les questions avant même le premier contact. Je continue d'en assurer le suivi technique.",
       en: "This Shotokan Karate dojo in Cotonou had no online presence to inform prospective members. I designed a clear showcase site presenting the sensei, classes, rates and values, answering common questions before the first contact. I continue to handle its technical upkeep.",
@@ -75,6 +60,9 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "EventHub",
+    tier: 2,
+    order: 3,
+    proof: ["50 tests Pest", "API Sanctum"],
     description: {
       fr: "Plateforme de gestion et de découverte d'événements : comptes utilisateurs, CRUD d'événements avec catégories et image de couverture, inscriptions, commentaires et API JSON sécurisée par token. Autorisations par Policies, validation par Form Requests et 50 tests Pest.",
       en: "An event management and discovery platform: user accounts, event CRUD with categories and cover images, registrations, comments and a token-secured JSON API. Policy-based authorization, Form Request validation and 50 Pest tests.",
@@ -85,6 +73,9 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "DevBlog",
+    tier: 2,
+    order: 4,
+    proof: ["29 tests Pest", "CI/CD", "Docker"],
     description: {
       fr: "Projet réalisé au fil d'une formation, du CRUD de base jusqu'à la mise en production : articles avec image de couverture, catégories et tags, commentaires modérés, API REST sécurisée par jetons Sanctum, 29 tests Pest et déploiement continu (Docker + GitHub Actions) sur Render.",
       en: "A project built throughout a training course, from basic CRUD to production: articles with cover images, categories and tags, moderated comments, a Sanctum token-secured REST API, 29 Pest tests and continuous deployment (Docker + GitHub Actions) on Render.",
@@ -94,7 +85,35 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/adariori/DevBlog"
   },
   {
+    name: "Braise Marine",
+    tier: 3,
+    order: 5,
+    description: {
+      fr: "Le projet qui m'a valu ma certification en développement web (PHP/MySQL/JavaScript) : une application complète avec API backend et interface front-end — menu en ligne, commandes livraison/retrait, réservations de table et back-office de gestion pour un restaurant de grillades.",
+      en: "The project behind my PHP/MySQL/JavaScript web development certification: a complete application with a backend API and front-end interface — online menu, delivery/pickup orders, table reservations and an admin back-office for a grill restaurant.",
+    },
+    image: "/braise.webp",
+    tags: ["PHP", "MySQL", "PDO", "Tailwind CSS", "JavaScript"],
+    demoUrl: "https://braise-marine-8ic7.vercel.app/frontend/includes/index.php",
+    repoUrl: "https://github.com/adariori/braise_marine"
+  },
+  {
+    name: "Portfolio",
+    tier: 3,
+    order: 6,
+    description: {
+      fr: "Ce portfolio lui-même : un site bilingue FR/EN avec un système de traduction fait maison, des animations Framer Motion élaborées, et une attention particulière portée à l'accessibilité (contraste, navigation clavier) et au référencement (SEO, données structurées).",
+      en: "This very portfolio: a bilingual FR/EN site with a hand-built translation system, elaborate Framer Motion animations, and close attention to accessibility (contrast, keyboard navigation) and SEO (structured data).",
+    },
+    image: "/portefolio.webp",
+    demoUrl: "https://portefolio-nine-iota.vercel.app/",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Motion", "Vite"],
+    repoUrl: "https://github.com/adariori/Portefolio"
+  },
+  {
     name: "TechStock",
+    tier: 3,
+    order: 7,
     description: {
       fr: "Projet réalisé dans le cadre de ma formation pour pratiquer la modélisation de données avec Laravel : CRUD complet, relations entre modèles, et suivi d'un parc informatique (appareils, salles, catégories, historique de maintenance).",
       en: "A training project to practice data modeling with Laravel: full CRUD, model relationships, and IT asset tracking (devices, rooms, categories, maintenance history).",
@@ -106,6 +125,8 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Technop",
+    tier: 3,
+    order: 8,
     description: {
       fr: "Projet réalisé dans le cadre de ma formation pour m'exercer à Laravel 12 : structuration d'un site vitrine complet avec pages de services, présentation d'équipe et formulaire de contact.",
       en: "A training project to practice Laravel 12: building a complete showcase site with service pages, a team presentation and a contact form.",

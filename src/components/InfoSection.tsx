@@ -66,7 +66,7 @@ export default function InfoSection() {
             <span className="h-3 w-3 rounded-full bg-red-500/60" />
             <span className="h-3 w-3 rounded-full bg-yellow-500/60" />
             <span className="h-3 w-3 rounded-full bg-green-500/60" />
-            <span className="ml-2 font-mono text-[10px] uppercase tracking-widest text-dim">bash — about.txt</span>
+            <span className="ml-2 font-mono text-xs uppercase tracking-widest text-dim">bash — about.txt</span>
           </div>
           <div className="p-5 font-mono text-sm leading-relaxed sm:p-6">
             <p className="mb-4 text-accent">

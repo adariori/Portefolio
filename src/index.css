@@ -1,68 +1,93 @@
 /* ============================================================
-   Studio Éditorial Tech — design tokens & fondations
-   90 % neutre · 9 % surfaces · 1 % accent
+   « BD hybride » — Fondations (Étape 1)
+   Style BD autour du travail, preuve sobre au centre.
+   Source de vérité : DESIGN.md (§2, §3, §8, §9).
    ============================================================ */
-
-/* ---- Fonts (self-hosted, font-display: swap) ---- */
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('/fonts/cabinet-grotesk-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('/fonts/cabinet-grotesk-700.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/geist.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Geist Mono';
-  src: url('/fonts/geist-mono.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 
 @import "tailwindcss";
 
+/* ---- Polices auto-hébergées (Google Fonts, subsets latin + latin-ext) ----
+   unicode-range inclus : les accents (É À Ç Œ) viennent du subset latin.
+   font-display: swap pour un premier rendu immédiat. */
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('/fonts/dela-gothic-one-latin-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('/fonts/dela-gothic-one-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Cabinet Grotesk", "Geist", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  /* ---- Polices ---- */
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Dela Gothic One", "Bricolage Grotesque", sans-serif;
+  --font-serif: "Bricolage Grotesque", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Couleurs — un seul accent, verrouillé sur toute la page */
-  --color-bg: #0C0D10;
-  --color-surface: #14161B;
-  --color-surface-2: #1B1E25;
-  --color-line: rgba(237, 235, 228, 0.10);
-  --color-text: #EDEBE4;
-  --color-dim: #9A9CA3;
-  --color-accent: #FF5A1F;
-  --color-accent-ink: #0C0D10;
-  --color-ok: #3DDC84;
+  /* ---- Couleurs DESIGN.md §2 ---- */
+  --color-cream: #F6F0E1;
+  --color-ink: #111111;
+  --color-cobalt: #1F4FFF;
+  --color-cobalt-d: #0E2A9E;
+  --color-yellow: #FFD23F;
+  --color-paper: #FFFFFF;
+  --color-ok: #22C55E;
 
-  /* Alias de compatibilité (anciens noms) */
-  --color-bg-dark: #0C0D10;
-  --color-card-dark: #14161B;
-  --color-accent-light: #FF8A5C;
+  /* ---- Alias de compatibilité (sections existantes) ----
+     Repointés sur la nouvelle palette le temps de migrer chaque section.
+     Les composants restent lisibles (texte sombre sur crème). */
+  --color-bg: #F6F0E1;             /* cream */
+  --color-surface: #FFFFFF;        /* paper */
+  --color-surface-2: #EFE7D2;      /* crème plus soutenue */
+  --color-line: rgba(17, 17, 17, 0.18);
+  --color-text: #111111;           /* ink */
+  --color-dim: #55534C;
+  --color-accent: #1F4FFF;         /* cobalt */
+  --color-accent-ink: #F6F0E1;     /* cream sur cobalt */
+  --color-bg-dark: #0E2A9E;
+  --color-card-dark: #111111;
+  --color-accent-light: #4D74FF;
 }
 
 @layer base {
@@ -73,81 +98,266 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-bg font-sans text-text antialiased;
-    font-feature-settings: "ss01" on;
+    @apply bg-cream font-sans text-ink antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-bold;
-    letter-spacing: -0.015em;
+    @apply font-display font-normal text-ink;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    line-height: 1.05;
     text-wrap: balance;
+    /* Sécurité : un mot trop long se coupe (césure fr/en) au lieu de déborder. */
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
+    background: var(--color-yellow);
+    color: var(--color-ink);
   }
+  /* Focus : sur fond clair, anneau encre (16.6:1 sur crème). Sur fond
+     cobalt / noir, l'anneau passe en jaune (3.65:1 sur cobalt, 13.1:1 sur
+     noir). Pas de box-shadow : elle écrasait l'ombre dure des boutons. */
   a:focus-visible,
   button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-ink);
     outline-offset: 3px;
-    border-radius: 4px;
+  }
+  .btn--cobalt:focus-visible,
+  .btn--ink:focus-visible,
+  .on-dark :focus-visible {
+    outline-color: var(--color-yellow);
   }
 }
 
+/* ---- Tokens structurels + échelle fluide (DESIGN.md §2) ---- */
+:root {
+  /* Rayons, trait, ombres dures */
+  --stroke-width: 3px;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 6px 6px 0 var(--color-ink);
+  --shadow-sm: 3px 3px 0 var(--color-ink);
+
+  /* Espacement (base 8) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --section-y: clamp(80px, 9vw, 128px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --container: 1240px;
+
+  /* Typographie fluide (DESIGN.md §2)
+     Minima abaissés pour que les titres MAJUSCULES tiennent à 320 px
+     (les mots longs type « TYPOGRAPHIQUES » ne doivent jamais être coupés). */
+  --fs-hero: clamp(1.75rem, 8.5vw, 5.375rem);
+  --fs-h2: clamp(1.5rem, 4.3vw + 0.55rem, 4.5rem);
+  --fs-h3: clamp(1.25rem, 2vw + 0.9rem, 2rem);
+  --fs-body: clamp(1rem, 0.4vw + 0.92rem, 1.15rem);
+  --fs-label: 0.875rem;
+
+  /* Mouvement (DESIGN.md §2) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 160ms;
+  --t-base: 500ms;
+  --t-slow: 900ms;
+}
+
 @layer components {
-  /* ---- Échelle typographique fluide ---- */
-  :root {
-    --fs-hero: clamp(3rem, 8vw + 1rem, 8.5rem);
-    --fs-h2: clamp(2.25rem, 4vw + 1rem, 4.5rem);
-    --fs-h3: clamp(1.5rem, 2vw + 1rem, 2.25rem);
-    --fs-body: clamp(1rem, 0.4vw + 0.9rem, 1.125rem);
-    --fs-label: 0.75rem;
-
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-    --t-fast: 180ms;
-    --t-base: 600ms;
-    --t-slow: 1100ms;
+  .type-hero  { font-family: var(--font-display); font-size: var(--fs-hero); line-height: 1.05; letter-spacing: -0.01em; text-wrap: wrap; hyphens: none; overflow-wrap: normal; }
+  .hero-title-main { display: block; }
+  .hero-title-sub {
+    display: block;
+    margin-top: 0.16em;
+    font-size: calc(var(--fs-hero) * 0.5);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
+  .type-h2    { font-family: var(--font-display); font-size: var(--fs-h2);   line-height: 1.05; letter-spacing: 0; }
+  .type-h3    { font-family: var(--font-display); font-size: var(--fs-h3);   line-height: 1.1;  letter-spacing: 0; }
+  .type-body  { font-size: var(--fs-body); line-height: 1.6; max-width: 62ch; }
+  .type-label { font-family: var(--font-mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; }
 
-  .type-hero  { font-size: var(--fs-hero); line-height: 0.95; letter-spacing: -0.04em; }
-  .type-h2    { font-size: var(--fs-h2);   line-height: 1;    letter-spacing: -0.03em; }
-  .type-h3    { font-size: var(--fs-h3);   line-height: 1.1;  letter-spacing: -0.01em; }
-  .type-body  { font-size: var(--fs-body); line-height: 1.65; }
-  .type-label { font-size: var(--fs-label); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
-
-  /* Un mot accent par titre : serif italique orange */
+  /* Mot surligné : bande jaune couvrant ~55 % du bas du mot, sans empiéter
+     sur la ligne au-dessus. box-decoration-break: clone = chaque ligne
+     fragmentée garde son propre fond. */
   .accent-word {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    color: var(--color-accent);
-    letter-spacing: 0;
-    line-height: 1.1;
-    padding-right: 0.06em;
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    color: var(--color-ink);
+    background-image: linear-gradient(
+      to top,
+      var(--color-yellow) 0,
+      var(--color-yellow) 55%,
+      transparent 55%
+    );
+    padding: 0 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    line-height: inherit;
   }
 
-  /* ---- Fond : grain ---- */
+  /* Conteneur / rythme de section */
+  .container-bd { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  .section-y { padding-block: var(--section-y); }
+
+  /* ---- Carte à contour épais + ombre dure ---- */
+  .card-bd {
+    background: var(--color-paper);
+    border: var(--stroke-width) solid var(--color-ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* ---- Bouton : enfoncement au survol / clic ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 12px 22px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: var(--stroke-width) solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+    will-change: transform;
+  }
+  .btn:hover {
+    transform: translate(3px, 3px);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 transparent;
+  }
+  .btn--yellow { background: var(--color-yellow); color: var(--color-ink); }
+  .btn--cream  { background: var(--color-cream);  color: var(--color-ink); }
+  .btn--cobalt { background: var(--color-cobalt); color: var(--color-cream); }
+  .btn--ink    { background: var(--color-ink);    color: var(--color-cream); box-shadow: 6px 6px 0 var(--color-cobalt); }
+  .btn--ink:hover  { box-shadow: 3px 3px 0 var(--color-cobalt); }
+  .btn--ink:active { box-shadow: 0 0 0 transparent; }
+  /* Variante contour, pour les icônes sur fond cobalt. */
+  .btn--outline-cream {
+    background: transparent;
+    color: var(--color-cream);
+    border-color: var(--color-cream);
+    box-shadow: 6px 6px 0 var(--color-cream);
+  }
+  .btn--outline-cream:hover  { box-shadow: 3px 3px 0 var(--color-cream); }
+  .btn--outline-cream:active { box-shadow: 0 0 0 transparent; }
+  /* Liens projets compacts (niveaux 2 et 3), même style partout. */
+  .project-link { min-height: 44px; padding: 10px 14px; font-size: 0.875rem; gap: 6px; }
+  .hero-icon-btn { width: 48px; min-height: 48px; padding: 0; }
+
+  /* ---- Étape 2 : entrée du hero (CSS pur, contenu visible par défaut) ----
+     Si une animation ne s'exécute pas, l'état final reste lisible ; sous
+     prefers-reduced-motion, la règle globale ramène tout à l'état final. */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .hero-line > span {
+    display: block;
+    animation: hero-rise 0.85s var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes hero-rise {
+    from { transform: translateY(110%); }
+    to   { transform: translateY(0); }
+  }
+  .hero-fade {
+    animation: hero-fade-up 0.6s var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .hero-case {
+    transform: rotate(var(--tilt, 0deg));
+    animation: hero-pop 0.7s var(--ease-spring) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes hero-pop {
+    0%   { opacity: 0; transform: translateY(24px) rotate(var(--tilt, 0deg)) scale(0.94); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1); }
+  }
+  .hero-avatar { animation: hero-fade-up 0.8s var(--ease-out) both; animation-delay: 0.9s; }
+
+  /* Sur cobalt, on garde le surligneur bas (~55 %) : le mot est traité
+     comme à l'étape 1, avec box-decoration-break sur les retours de ligne. */
+  .hero-accent { background-color: transparent; }
+
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* ---- Tag mono à contour ---- */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink);
+    background: var(--color-cream);
+    border: 2px solid var(--color-ink);
+    border-radius: 8px;
+    line-height: 1.2;
+  }
+
+  /* ---- Numéro dans un cercle à contour épais ---- */
+  .num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    background: var(--color-yellow);
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+  }
+
+  /* ---- Fond : grain très léger 4 % (DESIGN.md §6) ---- */
   .grain-overlay {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
     opacity: 0.04;
-    mix-blend-mode: overlay;
+    mix-blend-mode: multiply;
   }
 
-  /* ---- Fond : lueur curseur (radial 600px, accent 8%) ---- */
-  .cursor-glow {
-    width: 600px;
-    height: 600px;
-    margin: -300px 0 0 -300px;
-    border-radius: 9999px;
-    background: radial-gradient(circle, rgba(255, 90, 31, 0.08) 0%, transparent 62%);
-    will-change: transform;
-  }
-
-  /* ---- Marquee ---- */
+  /* ---- Marquee (conservé pour l'Étape 2) ---- */
   .marquee-track {
     animation: marquee-slide 40s linear infinite;
     will-change: transform;
@@ -157,14 +367,17 @@
     to { transform: translateX(-50%); }
   }
 
-  /* ---- Curseur terminal ---- */
+  /* ---- Curseur terminal (conservé pour l'Étape 4) ---- */
   .terminal-cursor::after {
     content: '|';
-    @apply ml-1 animate-pulse text-accent;
+    margin-left: 0.25rem;
+    color: var(--color-cobalt);
+    animation: terminal-blink 1s steps(1) infinite;
   }
+  @keyframes terminal-blink { 50% { opacity: 0; } }
 }
 
-/* Respect user preference: kill motion instead of forcing it on everyone. */
+/* Respect de prefers-reduced-motion : mouvement coupé, contenu intact. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

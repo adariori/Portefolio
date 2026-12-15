@@ -63,7 +63,7 @@ export default function CustomCursor() {
         className="pointer-events-none fixed left-0 top-0 z-[99] flex items-center justify-center rounded-full border"
       >
         {mode === 'view' && (
-          <span className="font-mono text-[10px] uppercase tracking-wide text-accent">Voir ↗</span>
+          <span className="font-mono text-xs uppercase tracking-wide text-accent">Voir ↗</span>
         )}
       </motion.div>
     </>
