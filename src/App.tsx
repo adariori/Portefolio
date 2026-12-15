@@ -6,7 +6,7 @@ import StickyNav from './components/StickyNav';
 import BackToTop from './components/BackToTop';
 import CustomCursor from './components/CustomCursor';
 import BackgroundLayers from './components/BackgroundLayers';
-import Header from './components/Header';
+import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import InfoSection from './components/InfoSection';
 import ProjectsGrid from './components/ProjectsGrid';
@@ -26,10 +26,10 @@ export default function App() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   useEffect(() => {
-    // Loader duration is tied to real completion (min 900ms for the "AA"
-    // stroke, capped by a fallback so it can never hang).
-    const MIN_DISPLAY = 900;
-    const FALLBACK = 5000;
+    // Loader duration is tied to real completion (the "AA" door opens after
+    // ~750ms), capped by a fallback so it can never hang.
+    const MIN_DISPLAY = 750;
+    const FALLBACK = 4000;
     const start = Date.now();
 
     const finish = () => {
@@ -66,7 +66,7 @@ export default function App() {
           className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
         />
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           {loading && <Loader />}
         </AnimatePresence>
 
@@ -74,10 +74,7 @@ export default function App() {
         {!loading && <BackToTop />}
         {!loading && <CustomCursor />}
 
-        <main
-          id="main-content"
-          className="mx-auto max-w-6xl px-5 sm:px-6"
-        >
+        <main id="main-content">
           {/* Language transition: content fades out/in on FR↔EN switch. */}
           <motion.div
             key={lang}
@@ -85,15 +82,17 @@ export default function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
           >
-            <Header />
-            <Marquee />
-            <InfoSection />
-            <ProjectsGrid />
-            <ContentGrid />
-            <SkillsGrid />
-            <ExpertiseSection />
-            <ContactForm />
-            <Footer />
+            <Hero />
+            <div className="container-bd">
+              <Marquee />
+              <InfoSection />
+              <ProjectsGrid />
+              <ContentGrid />
+              <SkillsGrid />
+              <ExpertiseSection />
+              <ContactForm />
+              <Footer />
+            </div>
           </motion.div>
         </main>
 

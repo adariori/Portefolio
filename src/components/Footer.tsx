@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="flex flex-col items-start justify-between gap-6 border-t border-line py-12 sm:flex-row sm:items-end">
       <p className="font-display text-lg font-bold text-text">
-        {PROFILE.firstName} {PROFILE.lastName}
+        {PROFILE.legalName}
       </p>
       <p className="font-mono text-xs text-dim">
         © {new Date().getFullYear()} — Cotonou, Bénin

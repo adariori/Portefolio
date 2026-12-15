@@ -17,18 +17,48 @@ const UI = {
       openMenu: 'Ouvrir le menu',
       closeMenu: 'Fermer le menu',
       ariaLabel: 'Navigation rapide',
+      menuTitle: 'Menu principal',
     },
     hero: {
       availability: 'Disponible · stage · alternance · freelance',
+      /* Ancien découpage du titre — conservé, plus utilisé par le hero. */
       line1: 'Je construis des',
       line2a: 'applications',
       line2accent: 'web',
       line3: 'complètes.',
+      /* Titre DESIGN.md §5 (césures invisibles pour les mots longs à 320 px). */
+      title1: 'Développeur fullstack.',
+      title2a: 'Je construis des applications',
+      title2accent: 'complètes.',
+      title2b: '',
       sub: 'Développeur fullstack junior à Cotonou — React, Laravel et API REST, du site vitrine à l’application complète.',
       viewProjects: 'Voir mes projets',
       downloadCv: 'CV',
       whatsapp: 'WhatsApp',
       scroll: 'Défiler',
+      avatarAlt: 'Portrait illustré d’Adéliyi Ariori, style sticker',
+      avatarPlaceholder: 'Avatar à venir',
+      story: {
+        cue: 'Glisse pour voir la suite',
+        placeholder: 'Illustration à venir',
+        cases: [
+          {
+            title: 'Un site qui date ?',
+            body: 'Erreurs, lenteurs, pop-ups.',
+            alt: 'Illustration à venir : un vieux site cassé, couvert d’erreurs et de pop-ups.',
+          },
+          {
+            title: 'Entre Ariori.',
+            body: 'L’avatar arrive avec un laptop.',
+            alt: 'Illustration à venir : l’avatar entre en courant avec un laptop.',
+          },
+          {
+            title: 'Ça, c’est mieux.',
+            body: 'Un site propre et vivant.',
+            alt: 'Illustration à venir : un site propre et vivant.',
+          },
+        ],
+      },
     },
     stats: {
       projects: { value: 8, label: 'projets' },
@@ -36,6 +66,15 @@ const UI = {
       clients: { value: 2, label: 'clients réels' },
     },
     projectsRealClient: 'Client réel',
+    projectsViewSite: 'Voir le site',
+    projectsGithub: 'GitHub',
+    projectLevels: {
+      clients: 'Clients réels',
+      technical: 'Projets techniques',
+      other: 'Autres projets',
+    },
+    projectsCtaTitle: 'Un projet en tête ?',
+    projectsCtaButton: 'Écris-moi',
     contact: {
       copy: 'Copier',
       copied: 'Copié ✓',
@@ -128,18 +167,48 @@ const UI = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       ariaLabel: 'Quick navigation',
+      menuTitle: 'Main menu',
     },
     hero: {
       availability: 'Available · internship · work-study · freelance',
+      /* Old title split — kept, no longer used by the hero. */
       line1: 'I build',
       line2a: 'complete',
       line2accent: 'web',
       line3: 'applications.',
+      /* DESIGN.md §5 title, with invisible hyphenation for long words at 320px. */
+      title1: 'Full-stack developer.',
+      title2a: 'I build complete',
+      title2accent: 'applications.',
+      title2b: '',
       sub: 'Junior full-stack developer in Cotonou — React, Laravel and REST APIs, from showcase sites to complete apps.',
       viewProjects: 'View my projects',
       downloadCv: 'CV',
       whatsapp: 'WhatsApp',
       scroll: 'Scroll',
+      avatarAlt: 'Illustrated portrait of Adéliyi Ariori, sticker style',
+      avatarPlaceholder: 'Avatar coming soon',
+      story: {
+        cue: 'Swipe to see the rest',
+        placeholder: 'Illustration coming soon',
+        cases: [
+          {
+            title: 'An outdated site?',
+            body: 'Errors, slowness, pop-ups.',
+            alt: 'Illustration coming soon: an outdated site full of errors and pop-ups.',
+          },
+          {
+            title: 'Enter Ariori.',
+            body: 'The avatar runs in with a laptop.',
+            alt: 'Illustration coming soon: the avatar running in with a laptop.',
+          },
+          {
+            title: 'That’s better.',
+            body: 'A clean, living site.',
+            alt: 'Illustration coming soon: a clean, living site.',
+          },
+        ],
+      },
     },
     stats: {
       projects: { value: 8, label: 'projects' },
@@ -147,6 +216,15 @@ const UI = {
       clients: { value: 2, label: 'real clients' },
     },
     projectsRealClient: 'Real client',
+    projectsViewSite: 'View site',
+    projectsGithub: 'GitHub',
+    projectLevels: {
+      clients: 'Real clients',
+      technical: 'Technical flagships',
+      other: 'Other projects',
+    },
+    projectsCtaTitle: 'Got a project in mind?',
+    projectsCtaButton: 'Write to me',
     contact: {
       copy: 'Copy',
       copied: 'Copied ✓',

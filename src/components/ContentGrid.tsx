@@ -88,7 +88,7 @@ export default function ContentGrid() {
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <h3 className="text-lg font-semibold text-text sm:text-xl">{entry.title[lang]}</h3>
                 {entry.subtitle[lang] && (
-                  <span className="font-mono text-[11px] uppercase tracking-wide text-dim">
+                  <span className="font-mono text-xs uppercase tracking-wide text-dim">
                     · {entry.subtitle[lang]}
                   </span>
                 )}
@@ -102,7 +102,7 @@ export default function ContentGrid() {
               {entry.skills && entry.skills.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {entry.skills.map((s) => (
-                    <span key={s} className="rounded-md bg-surface px-2.5 py-1 font-mono text-[11px] text-dim">
+                    <span key={s} className="rounded-md bg-surface px-2.5 py-1 font-mono text-xs text-dim">
                       {s}
                     </span>
                   ))}

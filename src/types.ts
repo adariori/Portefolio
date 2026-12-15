@@ -51,6 +51,12 @@ export interface Education {
 
 export interface Project {
   name: string;
+  /** 1 = real client, 2 = technical flagship, 3 = compact. */
+  tier: 1 | 2 | 3;
+  /** Fixed editorial order (1-based). */
+  order: number;
+  /** Proof/rigour badges shown on tier-2 cards. */
+  proof?: string[];
   description: I18nText;
   /** Optional screenshot/thumbnail URL. Falls back to a themed placeholder when absent. */
   image?: string;
