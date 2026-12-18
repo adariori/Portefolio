@@ -1177,8 +1177,8 @@ export default function App() {
                         {tr("Type de demande", "Request type")}
                       </span>
                       <select name="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: Number(e.target.value) })} className="field cursor-pointer">
-                        {SUBJECTS[lang].map((b) => (
-                          <option key={b}>{b}</option>
+                        {SUBJECTS[lang].map((b, i) => (
+                          <option key={b} value={i}>{b}</option>
                         ))}
                       </select>
                     </label>
